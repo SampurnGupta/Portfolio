@@ -123,32 +123,29 @@ function renderSections(sections) {
             : '';
 
           const techAttr = hasTech ? ` data-tech="${escapeHtml(item.tech.join(','))}"` : '';
-          const isExpandable = hasDetails || hasTech;
+          const isExpandable = hasDetails || hasTech || Boolean(item.result);
           const panelId = `panel-${secId}-${idx}`;
 
           const headerInner = `
           <div class="entry-row">
             <div class="entry-main">
-              <span class="entry-title">${escapeHtml(item.title)}</span>
-              ${subtitleHtml ? ` · ${subtitleHtml}` : ''}
+              <span class="entry-title">${escapeHtml(item.title)}</span>${subtitleHtml ? ` <span class="entry-sep">·</span> ${subtitleHtml}` : ''}
             </div>
             ${metaHtml}
-          </div>
-          ${resultHtml}`;
+          </div>`;
 
           const headerHtml = isExpandable
             ? `<button type="button" class="entry-toggle" aria-expanded="true" aria-controls="${panelId}">${headerInner}</button>`
             : headerInner;
 
           const extraHtml = isExpandable
-            ? `<div class="entry-extra" id="${panelId}">${detailsHtml}${techHtml}</div>`
-            : '';
+            ? `<div class="entry-extra" id="${panelId}">${resultHtml}${detailsHtml}${techHtml}${linksHtml}</div>`
+            : linksHtml;
 
           return `
         <article class="entry-item" id="entry-${secId}-${idx}"${techAttr}>
           ${headerHtml}
           ${extraHtml}
-          ${linksHtml}
         </article>`;
         })
         .join('\n');

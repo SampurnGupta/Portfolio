@@ -379,8 +379,8 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
 }
 
 .entry-item {
-  margin-bottom: 0.5rem;
-  padding: 0.2rem 0.55rem;
+  margin-bottom: 0.3rem;
+  padding: 0.15rem 0.55rem;
   margin-left: -0.55rem;
   margin-right: -0.55rem;
   border-radius: 8px;
@@ -392,12 +392,33 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
   text-align: left;
   background: transparent;
   border: 0;
-  padding: 0.25rem 0;
+  padding: 0.35rem 0;
   color: inherit;
   font: inherit;
   cursor: pointer;
   display: block;
   border-radius: 6px;
+}
+
+.entry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  flex-wrap: wrap;
+}
+
+.entry-main {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.entry-sep {
+  color: var(--muted);
+}
+
+.entry-extra {
+  padding: 0.2rem 0 0.5rem;
 }
 
 .entry-toggle:hover {

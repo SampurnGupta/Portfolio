@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -188,12 +189,26 @@ function renderSkills(skills, sections) {
     .join('\n');
 }
 
+export async function processPhoto(inputPath, outputPath) {
+  await sharp(inputPath)
+    .rotate() // Apply orientation before stripping EXIF
+    .resize({ width: 960, withoutEnlargement: true })
+    .webp({ quality: 82 })
+    .toFile(outputPath);
+}
+
 function renderPhotos(photos) {
   return photos
-    .map((p) => {
-      const mediaHtml = p.src
-        ? `<img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.alt || '')}" loading="lazy">`
-        : `<div class="photo-placeholder" aria-label="${escapeHtml(p.alt || 'Photo placeholder')}">Photo placeholder</div>`;
+    .map((p, idx) => {
+      const hasSrc = p.src && p.src !== 'TODO';
+      let resolvedSrc = '';
+      if (hasSrc) {
+        const base = path.basename(p.src, path.extname(p.src));
+        resolvedSrc = `/photos/${base}.webp`;
+      }
+      const mediaHtml = resolvedSrc
+        ? `<img class="photo-img" src="${escapeHtml(resolvedSrc)}" alt="${escapeHtml(p.alt || '')}" loading="lazy">`
+        : `<div class="photo-placeholder" aria-label="${escapeHtml(p.alt || `Photo placeholder ${idx + 1}`)}">Photo ${idx + 1} placeholder</div>`;
       const captionHtml = p.caption
         ? `<figcaption class="photo-caption">${escapeHtml(p.caption)}</figcaption>`
         : '';
@@ -270,7 +285,7 @@ function copyDirRecursive(src, dest) {
   }
 }
 
-function build() {
+async function build() {
   let content;
   try {
     const raw = fs.readFileSync(CONTENT_PATH, 'utf8');
@@ -320,8 +335,30 @@ function build() {
 
   fs.writeFileSync(path.join(DIST_DIR, 'index.html'), html, 'utf8');
 
-  // Copy src/ static files
-  copyDirRecursive(SRC_DIR, DIST_DIR);
+  // Copy src/ static files (excluding src/photos which are processed to WebP)
+  for (const entry of fs.readdirSync(SRC_DIR, { withFileTypes: true })) {
+    if (entry.name === 'photos') continue;
+    const srcPath = path.join(SRC_DIR, entry.name);
+    const destPath = path.join(DIST_DIR, entry.name);
+    if (entry.isDirectory()) {
+      copyDirRecursive(srcPath, destPath);
+    } else {
+      fs.copyFileSync(srcPath, destPath);
+    }
+  }
+
+  // Process any real photos in src/photos/ -> dist/photos/*.webp (resized, stripped of EXIF/location)
+  const photosSrcDir = path.join(SRC_DIR, 'photos');
+  const photosDestDir = path.join(DIST_DIR, 'photos');
+  if (fs.existsSync(photosSrcDir)) {
+    fs.mkdirSync(photosDestDir, { recursive: true });
+    for (const file of fs.readdirSync(photosSrcDir)) {
+      if (/\.(jpe?g|png|webp|avif|tiff?)$/i.test(file)) {
+        const base = path.basename(file, path.extname(file));
+        await processPhoto(path.join(photosSrcDir, file), path.join(photosDestDir, `${base}.webp`));
+      }
+    }
+  }
 
   // Copy public/ static assets (favicon, og-image, robots, sitemap, etc.)
   copyDirRecursive(PUBLIC_DIR, DIST_DIR);
@@ -351,4 +388,9 @@ function build() {
   console.log('Build succeeded: dist/ generated.');
 }
 
-build();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  build().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

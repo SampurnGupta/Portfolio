@@ -4,13 +4,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+import { processPhoto } from '../build.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const CHECKS_DIR = path.join(ROOT, '.checks');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 9 : 0));
+const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 10 : 0));
 const VIEWPORTS = [
   { name: '320', width: 320, height: 800 },
   { name: '360', width: 360, height: 800 },
@@ -547,6 +549,37 @@ async function run() {
       }
       await page.screenshot({ path: path.join(CHECKS_DIR, 'step9-flappy.png') });
       await ctx.close();
+    }
+
+    if (STEP >= 10) {
+      // 1. Verify 3 clearly labelled photo placeholders on page
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await ctx.addInitScript(() => sessionStorage.setItem('portfolio-welcome-seen', '1'));
+      const page = await ctx.newPage();
+      await page.goto(srv.url, { waitUntil: 'networkidle' });
+      const placeholderCount = await page.locator('.photo-placeholder').count();
+      if (placeholderCount !== 3) {
+        failures.push(`[step10] Expected 3 photo placeholders, got ${placeholderCount}`);
+      }
+      await ctx.close();
+
+      // 2. Test image processing: resize >960px JPEG with EXIF -> WebP <=960px with no EXIF
+      const testIn = path.join(CHECKS_DIR, 'test-exif.jpg');
+      const testOut = path.join(CHECKS_DIR, 'test-out.webp');
+      await sharp({
+        create: { width: 1600, height: 1200, channels: 3, background: { r: 80, g: 120, b: 90 } },
+      })
+        .jpeg()
+        .withMetadata({ exif: { IFD0: { Make: 'TestCamera', Model: 'GPS-Test' } } })
+        .toFile(testIn);
+
+      await processPhoto(testIn, testOut);
+      const outMeta = await sharp(testOut).metadata();
+      if (outMeta.format !== 'webp' || (outMeta.width ?? 0) > 960 || outMeta.exif) {
+        failures.push(
+          `[step10] Processed photo invalid: format=${outMeta.format}, width=${outMeta.width}, hasExif=${Boolean(outMeta.exif)}`
+        );
+      }
     }
   } finally {
     await browser.close();

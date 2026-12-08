@@ -451,6 +451,14 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
   border-radius: 8px;
 }
 
+.photo-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
 .photo-placeholder {
   aspect-ratio: 4 / 3;
   display: grid;

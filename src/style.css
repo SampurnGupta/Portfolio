@@ -87,7 +87,14 @@ body {
   flex-wrap: wrap;
 }
 
+.name-wrap {
+  position: relative;
+  display: inline-block;
+}
+
 .garden-name {
+  position: relative;
+  z-index: 2;
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 500;
@@ -96,8 +103,55 @@ body {
   letter-spacing: -0.02em;
 }
 
+.garden-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.garden-stem.is-animated {
+  stroke-dasharray: var(--stem-len, 60);
+  stroke-dashoffset: var(--stem-len, 60);
+  animation: garden-grow-stem 0.85s ease-out var(--delay, 0ms) forwards;
+}
+
+.garden-leaf.is-animated,
+.garden-bloom.is-animated {
+  opacity: 0;
+  animation: garden-pop 0.45s ease-out var(--delay, 0ms) forwards;
+}
+
+@keyframes garden-grow-stem {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes garden-pop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-stem.is-animated,
+  .garden-leaf.is-animated,
+  .garden-bloom.is-animated {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+}
+
 .site-role {
-  margin: 0.35rem 0 0;
+  position: relative;
+  z-index: 2;
+  margin: 0.6rem 0 0;
   color: var(--muted);
   font-size: 0.95rem;
 }

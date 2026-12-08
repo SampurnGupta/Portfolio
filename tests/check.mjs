@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CHECKS_DIR = path.join(ROOT, '.checks');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 5 : 0));
+const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 6 : 0));
 const VIEWPORTS = [
   { name: '320', width: 320, height: 800 },
   { name: '360', width: 360, height: 800 },
@@ -149,7 +149,7 @@ async function run() {
       });
 
       await page.goto(srv.url, { waitUntil: 'networkidle' });
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(1600);
 
       const hasHorizontalScroll = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth
@@ -359,6 +359,51 @@ async function run() {
         failures.push('[step5] Reduced motion should render 0 weather canvases');
       }
       await rmCtx.close();
+    }
+
+    if (STEP >= 6) {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const page = await ctx.newPage();
+      await page.goto(srv.url, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(1600);
+
+      const gardenInfo = await page.evaluate(() => {
+        const heading = document.getElementById('garden-name');
+        const svg = document.querySelector('.name-wrap svg.garden-svg');
+        if (!heading || !svg) return null;
+        const hStyle = getComputedStyle(heading);
+        const sStyle = getComputedStyle(svg);
+        const stems = svg.querySelectorAll('.garden-stem').length;
+        const blooms = svg.querySelectorAll('.garden-bloom').length;
+        // Verify text is selectable
+        const range = document.createRange();
+        range.selectNodeContents(heading);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        const selectedText = sel.toString().trim();
+        sel.removeAllRanges();
+        return {
+          text: selectedText,
+          stems,
+          blooms,
+          svgPointerEvents: sStyle.pointerEvents,
+          headingZ: Number(hStyle.zIndex) || 0,
+          svgZ: Number(sStyle.zIndex) || 0,
+        };
+      });
+
+      if (!gardenInfo || gardenInfo.text !== 'Sampurn Gupta') {
+        failures.push(`[step6] Name should be selectable HTML text, got "${gardenInfo?.text}"`);
+      }
+      if (!gardenInfo || gardenInfo.stems === 0 || gardenInfo.blooms === 0) {
+        failures.push('[step6] Garden SVG should have stems and blooms');
+      }
+      if (!gardenInfo || gardenInfo.svgPointerEvents !== 'none' || gardenInfo.svgZ >= gardenInfo.headingZ) {
+        failures.push('[step6] Garden SVG must sit behind name text with pointer-events: none');
+      }
+
+      await ctx.close();
     }
   } finally {
     await browser.close();

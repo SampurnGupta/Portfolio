@@ -32,9 +32,10 @@
     for (const target of targets) {
       const r = target.getBoundingClientRect();
       if (r.bottom < 20 || r.top > window.innerHeight - 20) continue;
-      // Perch on outer right edge or outer margin so it never covers text/links/buttons
-      const preferRight = r.right + 12 < window.innerWidth - SIZE - PAD;
-      const rawX = preferRight ? r.right + 6 : Math.max(PAD, r.left - SIZE - 6);
+      // On desktop, perch just outside the right edge; on narrow screens, perch on the empty right side of headings
+      const hasOuterRight = r.right + 12 < window.innerWidth - SIZE - PAD;
+      if (!hasOuterRight && !target.classList.contains('section-heading')) continue;
+      const rawX = hasOuterRight ? r.right + 6 : window.innerWidth - SIZE - PAD;
       const rawY = r.top + 2;
       perches.push({
         target,

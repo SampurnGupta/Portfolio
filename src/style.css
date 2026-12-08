@@ -307,15 +307,16 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
   background-color: var(--hover-bg);
 }
 
-.entry-toggle .entry-title::after {
+.entry-toggle .entry-main::after {
   content: ' +';
   color: var(--muted);
   font-weight: 400;
   font-family: var(--font-mono);
   font-size: 0.85em;
+  margin-left: 0.25rem;
 }
 
-.entry-toggle[aria-expanded="true"] .entry-title::after {
+.entry-toggle[aria-expanded="true"] .entry-main::after {
   content: ' −';
 }
 
@@ -403,20 +404,20 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
 .skill-chip {
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
+  min-height: 44px;
+  padding: 0.25rem 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  border: 1px solid transparent;
   background: var(--surface);
   color: var(--muted);
 }
 
 .skill-interactive {
-  border: 1px solid var(--border);
+  border-color: var(--border);
   color: var(--text);
   cursor: pointer;
-  min-height: 44px;
-  padding: 0.25rem 0.6rem;
-  display: inline-flex;
-  align-items: center;
 }
 
 .skill-interactive:hover,

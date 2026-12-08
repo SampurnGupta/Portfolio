@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CHECKS_DIR = path.join(ROOT, '.checks');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 2 : 0));
+const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 3 : 0));
 const VIEWPORTS = [
   { name: '320', width: 320, height: 800 },
   { name: '360', width: 360, height: 800 },
@@ -200,6 +200,56 @@ async function run() {
         }
       }
       await noJsContext.close();
+    }
+
+    if (STEP >= 3) {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const page = await ctx.newPage();
+      await page.goto(srv.url, { waitUntil: 'networkidle' });
+
+      // Resume button hidden when TODO
+      const resumeLinkCount = await page.locator('a', { hasText: 'Résumé' }).count();
+      if (resumeLinkCount !== 0) {
+        failures.push('[step3] Résumé link should be hidden while resumeUrl is TODO');
+      }
+
+      // Email not in initial HTML, assembled on click
+      const initialHtml = await page.content();
+      if (initialHtml.includes('sampurngupta.work@gmail.com')) {
+        failures.push('[step3] Email should not appear as plain text in initial HTML');
+      }
+      await page.click('#email-btn');
+      const emailText = await page.textContent('#email-btn');
+      if (emailText?.trim() !== 'sampurngupta.work@gmail.com') {
+        failures.push(`[step3] Expected assembled email on click, got "${emailText}"`);
+      }
+
+      // Expandable row: collapsed initially, expands on click and keyboard
+      const firstToggle = page.locator('.entry-toggle').first();
+      if ((await firstToggle.getAttribute('aria-expanded')) !== 'false') {
+        failures.push('[step3] First toggle should start with aria-expanded="false"');
+      }
+      await firstToggle.click();
+      if ((await firstToggle.getAttribute('aria-expanded')) !== 'true') {
+        failures.push('[step3] First toggle should expand on click');
+      }
+      await firstToggle.press('Space');
+      if ((await firstToggle.getAttribute('aria-expanded')) !== 'false') {
+        failures.push('[step3] First toggle should collapse on Space');
+      }
+
+      // Skill lookup: interactive skill shows matches, unmatched skill is plain span
+      const cppTag = await page.locator('.skill-plain', { hasText: 'c++' }).count();
+      if (cppTag === 0) {
+        failures.push('[step3] Unmatched skill "c++" should be plain text');
+      }
+      await page.click('.skill-interactive[data-skill="fastapi"]');
+      const matchText = await page.textContent('#skill-matches');
+      if (!matchText?.includes('Tangent')) {
+        failures.push(`[step3] Skill lookup for fastapi should mention Tangent, got "${matchText}"`);
+      }
+
+      await ctx.close();
     }
   } finally {
     await browser.close();

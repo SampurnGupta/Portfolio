@@ -122,9 +122,10 @@ function renderSections(sections) {
             : '';
 
           const techAttr = hasTech ? ` data-tech="${escapeHtml(item.tech.join(','))}"` : '';
+          const isExpandable = hasDetails || hasTech;
+          const panelId = `panel-${secId}-${idx}`;
 
-          return `
-        <article class="entry-item" id="entry-${secId}-${idx}"${techAttr}>
+          const headerInner = `
           <div class="entry-row">
             <div class="entry-main">
               <span class="entry-title">${escapeHtml(item.title)}</span>
@@ -132,9 +133,20 @@ function renderSections(sections) {
             </div>
             ${metaHtml}
           </div>
-          ${resultHtml}
-          ${detailsHtml}
-          ${techHtml}
+          ${resultHtml}`;
+
+          const headerHtml = isExpandable
+            ? `<button type="button" class="entry-toggle" aria-expanded="true" aria-controls="${panelId}">${headerInner}</button>`
+            : headerInner;
+
+          const extraHtml = isExpandable
+            ? `<div class="entry-extra" id="${panelId}">${detailsHtml}${techHtml}</div>`
+            : '';
+
+          return `
+        <article class="entry-item" id="entry-${secId}-${idx}"${techAttr}>
+          ${headerHtml}
+          ${extraHtml}
           ${linksHtml}
         </article>`;
         })
@@ -149,11 +161,23 @@ function renderSections(sections) {
     .join('\n');
 }
 
-function renderSkills(skills) {
+function renderSkills(skills, sections) {
+  const usedTech = new Set();
+  for (const sec of sections) {
+    for (const item of sec.items) {
+      for (const t of item.tech || []) {
+        usedTech.add(t);
+      }
+    }
+  }
   return skills
     .map((group) => {
       const itemsHtml = (group.items || [])
-        .map((skill) => `<span class="skill-chip">${escapeHtml(skill)}</span>`)
+        .map((skill) =>
+          usedTech.has(skill)
+            ? `<button type="button" class="skill-chip skill-interactive" data-skill="${escapeHtml(skill)}">${escapeHtml(skill)}</button>`
+            : `<span class="skill-chip skill-plain">${escapeHtml(skill)}</span>`
+        )
         .join(' ');
       return `
         <div class="skill-row">
@@ -235,7 +259,7 @@ function build() {
     .replaceAll('{{INTRO}}', escapeHtml(content.meta.intro))
     .replace('{{INTRO_LINKS}}', renderIntroLinks(content))
     .replace('{{SECTIONS_HTML}}', renderSections(content.sections))
-    .replace('{{SKILLS_HTML}}', renderSkills(content.skills))
+    .replace('{{SKILLS_HTML}}', renderSkills(content.skills, content.sections))
     .replace('{{PHOTOS_HTML}}', renderPhotos(content.photos))
     .replace('{{FOOTER_LINKS}}', renderFooterLinks(content));
 

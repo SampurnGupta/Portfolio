@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CHECKS_DIR = path.join(ROOT, '.checks');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 8 : 0));
+const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 9 : 0));
 const VIEWPORTS = [
   { name: '320', width: 320, height: 800 },
   { name: '360', width: 360, height: 800 },
@@ -499,6 +499,53 @@ async function run() {
       if (emailText?.trim() !== 'sampurngupta.work@gmail.com') {
         failures.push('[step8] Links/buttons should remain clickable with butterflies present');
       }
+      await ctx.close();
+    }
+
+    if (STEP >= 9) {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await ctx.addInitScript(() => sessionStorage.setItem('portfolio-welcome-seen', '1'));
+      const page = await ctx.newPage();
+      const apiCalls = [];
+      page.on('request', (req) => {
+        if (req.url().includes('/score')) apiCalls.push(req.url());
+      });
+
+      await page.goto(srv.url, { waitUntil: 'networkidle' });
+
+      // Space scrolls page when game is unfocused
+      const scrollBefore = await page.evaluate(() => window.scrollY);
+      await page.keyboard.press('Space');
+      await page.waitForTimeout(150);
+      const scrollAfter = await page.evaluate(() => window.scrollY);
+      if (scrollAfter <= scrollBefore) {
+        failures.push('[step9] Pressing Space when unfocused should scroll the page');
+      }
+
+      // Scroll to game to lazy-load flappy.js
+      await page.locator('#section-game').scrollIntoViewIfNeeded();
+      await page.waitForSelector('#flappy-canvas', { timeout: 3000 });
+      await page.waitForTimeout(200);
+
+      // Tap / click canvas to focus & flap, then press Space without scrolling
+      const box = await page.locator('#flappy-canvas').boundingBox();
+      if (!box) {
+        failures.push('[step9] Flappy canvas bounding box missing');
+      } else {
+        await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+        const yFocused = await page.evaluate(() => window.scrollY);
+        await page.keyboard.press('Space');
+        await page.waitForTimeout(100);
+        const yAfterFlap = await page.evaluate(() => window.scrollY);
+        if (Math.abs(yAfterFlap - yFocused) > 2) {
+          failures.push('[step9] Pressing Space when canvas is focused should flap, not scroll');
+        }
+      }
+
+      if (apiCalls.length > 0) {
+        failures.push(`[step9] Expected no /score(s) network calls, got: ${apiCalls.join(', ')}`);
+      }
+      await page.screenshot({ path: path.join(CHECKS_DIR, 'step9-flappy.png') });
       await ctx.close();
     }
   } finally {

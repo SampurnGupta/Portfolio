@@ -112,4 +112,31 @@
       }
     });
   }
+  // 5. Lazy-load Flappy Bird when scrolled near
+  const flappyMount = document.getElementById('flappy-mount');
+  if (flappyMount) {
+    let flappyLoaded = false;
+    const loadFlappy = () => {
+      if (flappyLoaded) return;
+      flappyLoaded = true;
+      const script = document.createElement('script');
+      script.src = '/flappy.js';
+      script.defer = true;
+      document.body.appendChild(script);
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            loadFlappy();
+          }
+        },
+        { rootMargin: '250px' }
+      );
+      io.observe(flappyMount);
+    } else {
+      loadFlappy();
+    }
+  }
 })();

@@ -129,6 +129,9 @@ async function run() {
   try {
     for (const vp of VIEWPORTS) {
       const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+      if (STEP >= 7) {
+        await context.addInitScript(() => sessionStorage.setItem('portfolio-welcome-seen', '1'));
+      }
       const page = await context.newPage();
       const consoleErrors = [];
       const failedRequests = [];
@@ -151,12 +154,7 @@ async function run() {
       });
 
       await page.goto(srv.url, { waitUntil: 'networkidle' });
-      if (STEP >= 7) {
-        // Wait for terminal welcome to auto-dismiss (< 4s)
-        await page.waitForTimeout(3900);
-      } else {
-        await page.waitForTimeout(1600);
-      }
+      await page.waitForTimeout(1600);
 
       const hasHorizontalScroll = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth
@@ -376,22 +374,16 @@ async function run() {
       await ctx.addInitScript(() => sessionStorage.setItem('portfolio-welcome-seen', '1'));
       const page = await ctx.newPage();
       await page.goto(srv.url, { waitUntil: 'networkidle' });
-      if (STEP >= 7) {
-        // Wait for terminal welcome to auto-dismiss (< 4s)
-        await page.waitForTimeout(3900);
-      } else {
-        await page.waitForTimeout(1600);
-      }
+      await page.waitForTimeout(1600);
 
       const gardenInfo = await page.evaluate(() => {
         const heading = document.getElementById('garden-name');
-        const svg = document.querySelector('.name-wrap svg.garden-svg');
-        if (!heading || !svg) return null;
+        const canvas = document.getElementById('garden-name-canvas');
+        const scripts = document.getElementById('name-scripts');
+        const timeEl = document.getElementById('india-time');
+        if (!heading || !canvas) return null;
         const hStyle = getComputedStyle(heading);
-        const sStyle = getComputedStyle(svg);
-        const stems = svg.querySelectorAll('.garden-stem').length;
-        const blooms = svg.querySelectorAll('.garden-bloom').length;
-        // Verify text is selectable
+        const cStyle = getComputedStyle(canvas);
         const range = document.createRange();
         range.selectNodeContents(heading);
         const sel = window.getSelection();
@@ -401,22 +393,29 @@ async function run() {
         sel.removeAllRanges();
         return {
           text: selectedText,
-          stems,
-          blooms,
-          svgPointerEvents: sStyle.pointerEvents,
-          headingZ: Number(hStyle.zIndex) || 0,
-          svgZ: Number(sStyle.zIndex) || 0,
+          canvasW: canvas.width,
+          canvasH: canvas.height,
+          canvasPointerEvents: cStyle.pointerEvents,
+          hasScripts: Boolean(scripts && scripts.textContent.trim().length > 0),
+          hasTime: Boolean(timeEl),
+          headingFont: hStyle.fontFamily,
         };
       });
 
       if (!gardenInfo || gardenInfo.text !== 'Sampurn Gupta') {
         failures.push(`[step6] Name should be selectable HTML text, got "${gardenInfo?.text}"`);
       }
-      if (!gardenInfo || gardenInfo.stems === 0 || gardenInfo.blooms === 0) {
-        failures.push('[step6] Garden SVG should have stems and blooms');
+      if (!gardenInfo || gardenInfo.canvasW === 0 || gardenInfo.canvasH === 0) {
+        failures.push('[step6] Type Garden name canvas should be rendered');
       }
-      if (!gardenInfo || gardenInfo.svgPointerEvents !== 'none' || gardenInfo.svgZ >= gardenInfo.headingZ) {
-        failures.push('[step6] Garden SVG must sit behind name text with pointer-events: none');
+      if (!gardenInfo || gardenInfo.canvasPointerEvents !== 'none') {
+        failures.push('[step6] Type Garden name canvas must have pointer-events: none');
+      }
+      if (!gardenInfo || !gardenInfo.hasScripts) {
+        failures.push('[step6] Multilingual name script element should be populated');
+      }
+      if (gardenInfo?.hasTime) {
+        failures.push('[step6] India time element should be removed');
       }
 
       await ctx.close();
@@ -428,12 +427,14 @@ async function run() {
       await page.goto(srv.url, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
 
-      // Terminal welcome is visible with garden border SVG
+      // Terminal welcome is visible with Type Garden canvas border
       const termVisible = await page.locator('#terminal-welcome').isVisible();
-      const borderSvg = await page.locator('#terminal-welcome .garden-border-svg').count();
-      if (!termVisible || borderSvg !== 1) {
-        failures.push('[step7] Terminal welcome and its garden border SVG should be visible on first load');
+      const borderCanvas = await page.locator('#terminal-welcome .garden-terminal-canvas').count();
+      if (!termVisible || borderCanvas !== 1) {
+        failures.push('[step7] Terminal welcome and its Type Garden border canvas should be visible on first load');
       }
+      // Wait 1.5s so roses + Visitor butterfly are visible in screenshot
+      await page.waitForTimeout(1500);
       await page.screenshot({ path: path.join(CHECKS_DIR, 'step7-terminal.png') });
 
       // Skip works

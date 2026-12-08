@@ -39,21 +39,21 @@
   </script>
 </head>
 <body>
+  <nav class="top-nav" aria-label="Season and weather controls">
+    <div id="season-chooser" class="season-chooser" role="radiogroup" aria-label="Season">
+      {{SEASON_CHOOSER}}
+    </div>
+    <button type="button" id="weather-toggle" class="weather-toggle" aria-pressed="true" aria-label="Toggle falling weather">Weather: on</button>
+  </nav>
+
   <div class="page-shell">
     <header class="site-header">
       <div class="header-top">
         <div class="name-wrap">
+          <canvas id="garden-name-canvas" class="garden-name-canvas" aria-hidden="true"></canvas>
           <h1 id="garden-name" class="garden-name">{{NAME}}</h1>
+          <p id="name-scripts" class="name-scripts" aria-label="Name in other scripts">सम्पूर्ण गुप्ता</p>
           <p class="site-role">{{ROLE}} · {{LOCATION}}</p>
-        </div>
-        <div class="header-meta">
-          <div class="header-controls-top">
-            <span id="india-time" class="india-time" aria-label="Current time in India"></span>
-            <button type="button" id="weather-toggle" class="weather-toggle" aria-pressed="true">Weather: on</button>
-          </div>
-          <div id="season-chooser" class="season-chooser" role="radiogroup" aria-label="Season">
-            {{SEASON_CHOOSER}}
-          </div>
         </div>
       </div>
     </header>

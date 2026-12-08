@@ -1,22 +1,28 @@
 (function () {
-  // 1. Live India time
-  const timeEl = document.getElementById('india-time');
-  function updateIndiaTime() {
-    if (!timeEl) return;
-    try {
-      const fmt = new Intl.DateTimeFormat('en-IN', {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      });
-      timeEl.textContent = `${fmt.format(new Date())} IST`;
-    } catch {
-      timeEl.textContent = '';
+  // 1. Multilingual name cycle (subtle, like vaibhaav.in)
+  const scriptsEl = document.getElementById('name-scripts');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (scriptsEl) {
+    const names = [
+      'सम्पूर्ण गुप्ता',
+      'サンプルン・グプタ',
+      '샘푸른 굽타',
+      'سمپورن گپتا',
+      'Sampurn Gupta',
+    ];
+    let idx = 0;
+    scriptsEl.textContent = names[0];
+    if (!reducedMotion) {
+      setInterval(() => {
+        idx = (idx + 1) % names.length;
+        scriptsEl.style.opacity = '0';
+        setTimeout(() => {
+          scriptsEl.textContent = names[idx];
+          scriptsEl.style.opacity = '1';
+        }, 250);
+      }, 3200);
     }
   }
-  updateIndiaTime();
-  setInterval(updateIndiaTime, 30000);
 
   // 2. Expandable rows (progressive enhancement: open by default with JS off)
   const toggles = document.querySelectorAll('.entry-toggle[aria-controls]');

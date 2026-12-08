@@ -62,14 +62,14 @@
   overlay.addEventListener('click', closeWelcome);
   window.addEventListener('keydown', onKeySkip, { once: true });
 
-  // Grow garden border around the terminal box
+  // Grow Type Garden roses + Visitor butterfly around the terminal box
   requestAnimationFrame(() => {
-    if (window.PortfolioGarden && typeof window.PortfolioGarden.growBorderGarden === 'function') {
-      window.PortfolioGarden.growBorderGarden(box, true);
+    if (window.PortfolioGarden && typeof window.PortfolioGarden.initTerminalGarden === 'function') {
+      window.PortfolioGarden.initTerminalGarden(box);
     }
   });
 
-  // Total sequence runs in ~2.9s + 550ms pause = ~3.45s (< 4s)
+  // Total sequence runs ~2.9s typing + ~2.5s reading pause = ~5.4s
   let elapsed = 80;
   lines.forEach((pair) => {
     const cmdLine = document.createElement('div');
@@ -99,6 +99,6 @@
     elapsed += 360;
   });
 
-  // Short pause at the end, then dismiss (< 4s total)
-  timers.push(setTimeout(closeWelcome, Math.min(3500, elapsed + 500)));
+  // Stay an extra ~2.5s after typing finishes so the reader can comfortably read
+  timers.push(setTimeout(closeWelcome, elapsed + 2400));
 })();

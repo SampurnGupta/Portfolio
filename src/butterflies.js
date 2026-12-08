@@ -150,4 +150,15 @@
   window.addEventListener('resize', followPerches, { passive: true });
 
   assignInitialPerches();
+
+  // Playful autonomous hops so visitors notice the butterflies even without hovering
+  if (!reducedMotion) {
+    let turn = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      const idx = turn % butterflies.length;
+      turn += 1;
+      flyToNewPerch(butterflies[idx], butterflies[1 - idx]);
+    }, 3200);
+  }
 })();

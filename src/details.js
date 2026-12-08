@@ -19,8 +19,8 @@
         setTimeout(() => {
           scriptsEl.textContent = names[idx];
           scriptsEl.style.opacity = '1';
-        }, 140);
-      }, 1800);
+        }, 90);
+      }, 1050);
     }
   }
 
@@ -42,7 +42,7 @@
     });
 
     const item = btn.closest('.entry-item');
-    const inHoverSection = item && item.closest('#section-projects, #section-education');
+    const inHoverSection = item && item.closest('#section-experience, #section-projects, #section-education');
     if (inHoverSection) {
       item.addEventListener('mouseenter', () => {
         btn.setAttribute('aria-expanded', 'true');

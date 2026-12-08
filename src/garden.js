@@ -398,59 +398,97 @@
     });
   }
 
-  // ---------- 2. Terminal Border Type Garden + Visitor butterfly ----------
-  function initTerminalGarden(boxEl) {
-    if (!boxEl) return;
-    const existing = boxEl.querySelector('canvas.garden-terminal-canvas');
+  // ---------- 2. Terminal Full-Screen Layered Garden + Visitor butterfly ----------
+  function initTerminalGarden(boxEl, overlayEl) {
+    const host = overlayEl || boxEl;
+    if (!boxEl || !host) return;
+    const existing = host.querySelector('canvas.garden-terminal-canvas');
     if (existing) existing.remove();
 
-    const rect = boxEl.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
+    const boxRect = boxEl.getBoundingClientRect();
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    if (!boxRect.width || !W || !H) return;
 
-    const PAD = 56;
-    const W = Math.ceil(rect.width) + PAD * 2;
-    const H = Math.ceil(rect.height) + PAD * 2;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
     const canvas = document.createElement('canvas');
     canvas.className = 'garden-terminal-canvas';
     canvas.setAttribute('aria-hidden', 'true');
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
-    boxEl.appendChild(canvas);
+    host.insertBefore(canvas, boxEl);
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     const S = 52;
     const r = rng(9001);
-    const anchors = [
-      { x: PAD + 14, y: PAD, dir: -Math.PI * 0.68, tip: 'rose' },
-      { x: PAD + rect.width * 0.22, y: PAD, dir: -Math.PI * 0.56, tip: 'curl' },
-      { x: PAD + rect.width * 0.42, y: PAD, dir: -Math.PI * 0.48, tip: 'rose' },
-      { x: PAD + rect.width * 0.64, y: PAD, dir: -Math.PI * 0.44, tip: 'rose' },
-      { x: PAD + rect.width * 0.84, y: PAD, dir: -Math.PI * 0.36, tip: 'curl' },
-      { x: PAD + rect.width - 14, y: PAD, dir: -Math.PI * 0.28, tip: 'rose' },
-      { x: PAD + rect.width, y: PAD + rect.height * 0.28, dir: -0.25, tip: 'rose' },
-      { x: PAD + rect.width, y: PAD + rect.height * 0.68, dir: 0.22, tip: 'rose' },
-      { x: PAD + rect.width - 16, y: PAD + rect.height, dir: Math.PI * 0.32, tip: 'rose' },
-      { x: PAD + rect.width * 0.68, y: PAD + rect.height, dir: Math.PI * 0.45, tip: 'curl' },
-      { x: PAD + rect.width * 0.35, y: PAD + rect.height, dir: Math.PI * 0.56, tip: 'rose' },
-      { x: PAD + 16, y: PAD + rect.height, dir: Math.PI * 0.68, tip: 'rose' },
-      { x: PAD, y: PAD + rect.height * 0.72, dir: Math.PI - 0.2, tip: 'rose' },
-      { x: PAD, y: PAD + rect.height * 0.32, dir: Math.PI + 0.2, tip: 'curl' },
+    const cxBox = boxRect.left + boxRect.width / 2;
+    const cyBox = boxRect.top + boxRect.height / 2;
+
+    // Wave 0: anchors around the terminal box border
+    const wave0 = [
+      { x: boxRect.left + 14, y: boxRect.top, dir: -Math.PI * 0.68 },
+      { x: boxRect.left + boxRect.width * 0.25, y: boxRect.top, dir: -Math.PI * 0.56 },
+      { x: boxRect.left + boxRect.width * 0.5, y: boxRect.top, dir: -Math.PI * 0.48 },
+      { x: boxRect.left + boxRect.width * 0.75, y: boxRect.top, dir: -Math.PI * 0.42 },
+      { x: boxRect.right - 14, y: boxRect.top, dir: -Math.PI * 0.28 },
+      { x: boxRect.right, y: boxRect.top + boxRect.height * 0.3, dir: -0.25 },
+      { x: boxRect.right, y: boxRect.top + boxRect.height * 0.7, dir: 0.22 },
+      { x: boxRect.right - 16, y: boxRect.bottom, dir: Math.PI * 0.32 },
+      { x: boxRect.left + boxRect.width * 0.66, y: boxRect.bottom, dir: Math.PI * 0.45 },
+      { x: boxRect.left + boxRect.width * 0.34, y: boxRect.bottom, dir: Math.PI * 0.56 },
+      { x: boxRect.left + 16, y: boxRect.bottom, dir: Math.PI * 0.68 },
+      { x: boxRect.left, y: boxRect.top + boxRect.height * 0.72, dir: Math.PI - 0.2 },
+      { x: boxRect.left, y: boxRect.top + boxRect.height * 0.3, dir: Math.PI + 0.2 },
     ];
 
-    const p = { roseP: 0.75, leafy: 1.15, dens: 1.15, lean: 0, big: 1.2, curvy: 0.95, bridgeP: 0, w: 1 };
+    const p = { roseP: 0.78, leafy: 1.0, dens: 1.0, lean: 0, big: 1.15, curvy: 0.9, bridgeP: 0, w: 1 };
     const elems = [];
     let k0 = 1;
     const nid = () => k0++;
 
-    anchors.forEach((a, idx) => {
-      const E = [];
-      growElement(r, E, nid, p, { base: [0, 0], dir: a.dir, len: 0.65 + r() * 0.35, d0: idx * 55, tip: a.tip });
-      elems.push({ ox: a.x, oy: a.y, els: E });
-    });
+    function spawnWave(origins, waveIdx) {
+      const nextOrigins = [];
+      const waveDelay = waveIdx * 950; // ~1s per wave layer
+      origins.forEach((o, idx) => {
+        const branches = waveIdx === 0 ? 1 : (r() < 0.75 ? 2 : 1);
+        for (let b = 0; b < branches; b++) {
+          const spread = waveIdx === 0 ? 0 : (b === 0 ? -0.42 : 0.42) + (r() - 0.5) * 0.3;
+          const dir = o.dir + spread;
+          const len = (waveIdx === 0 ? 0.72 : 0.95 + r() * 0.55);
+          const E = [];
+          growElement(r, E, nid, p, {
+            base: [0, 0],
+            dir,
+            len,
+            d0: waveDelay + idx * 35 + b * 70,
+            tip: 'rose',
+          });
+          elems.push({ ox: o.x, oy: o.y, els: E });
+
+          const tipEl = E.find((e) => e.t === 'rose');
+          if (tipEl) {
+            const nx = o.x + tipEl.x * S;
+            const ny = o.y + tipEl.y * S;
+            if (nx > -30 && nx < W + 30 && ny > -30 && ny < H + 30) {
+              const outDir = Math.atan2(ny - cyBox, nx - cxBox);
+              nextOrigins.push({ x: nx, y: ny, dir: outDir });
+            }
+          }
+        }
+      });
+      return nextOrigins;
+    }
+
+    let current = spawnWave(wave0, 0);
+    for (let w = 1; w <= 5 && current.length > 0; w++) {
+      // Cap per-wave origins for smooth 60fps rendering while filling the viewport
+      if (current.length > 28) {
+        current = current.filter((_, i) => i % 2 === 0);
+      }
+      current = spawnWave(current, w);
+    }
 
     const t0 = performance.now();
     let rafId = 0;
@@ -464,7 +502,7 @@
 
       const age = reducedMotion ? 1e5 : now - t0;
       const f = reducedMotion ? 0 : Math.floor(now / 120);
-      const amp = reducedMotion ? 0 : 0.6;
+      const amp = reducedMotion ? 0 : 0.5;
       const perches = [];
 
       for (const group of elems) {
@@ -473,7 +511,7 @@
             const fr = eo((age - e.d0) / e.dur); if (fr <= 0) continue;
             const j = jit(e.id, f, amp);
             const P = e.pts.map(pt => [group.ox + pt[0] * S + j[0], group.oy + pt[1] * S + j[1]]);
-            strokeRange(B, P, 0, fr, C.blue, S * 0.025);
+            strokeRange(B, P, 0, fr, C.blue, S * 0.024);
             for (const th of e.thorns) if (fr > th.u) thorn(B, P, th.u, th.s, S, C);
           } else if (e.t === 'leaf') {
             const j = jit(e.id, f, amp);

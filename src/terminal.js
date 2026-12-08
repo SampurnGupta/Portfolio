@@ -62,10 +62,10 @@
   overlay.addEventListener('click', closeWelcome);
   window.addEventListener('keydown', onKeySkip, { once: true });
 
-  // Grow Type Garden roses + Visitor butterfly around the terminal box
+  // Grow layered Type Garden waves from terminal border to fill the screen
   requestAnimationFrame(() => {
     if (window.PortfolioGarden && typeof window.PortfolioGarden.initTerminalGarden === 'function') {
-      window.PortfolioGarden.initTerminalGarden(box);
+      window.PortfolioGarden.initTerminalGarden(box, overlay);
     }
   });
 

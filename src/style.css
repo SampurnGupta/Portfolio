@@ -546,6 +546,32 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
   background-color: var(--hover-bg);
 }
 
+.butterfly {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.butterfly svg {
+  display: block;
+  transform-origin: center;
+  animation: butterfly-flutter 1.6s ease-in-out infinite;
+}
+
+@keyframes butterfly-flutter {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.76); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .butterfly svg {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 480px) {
   .header-meta {
     align-items: flex-start;

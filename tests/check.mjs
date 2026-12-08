@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CHECKS_DIR = path.join(ROOT, '.checks');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 7 : 0));
+const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 8 : 0));
 const VIEWPORTS = [
   { name: '320', width: 320, height: 800 },
   { name: '360', width: 360, height: 800 },
@@ -446,6 +446,58 @@ async function run() {
       await page.waitForTimeout(200);
       if ((await page.locator('#terminal-welcome').count()) !== 0) {
         failures.push('[step7] Terminal welcome should be absent on second load in same session');
+      }
+      await ctx.close();
+    }
+
+    if (STEP >= 8) {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await ctx.addInitScript(() => sessionStorage.setItem('portfolio-welcome-seen', '1'));
+      const page = await ctx.newPage();
+      await page.goto(srv.url, { waitUntil: 'networkidle' });
+
+      async function checkButterfliesOnScreen(label) {
+        const res = await page.evaluate(() => {
+          const els = Array.from(document.querySelectorAll('.butterfly'));
+          return els.map((el) => {
+            const r = el.getBoundingClientRect();
+            return {
+              pointerEvents: getComputedStyle(el).pointerEvents,
+              inBounds:
+                r.left >= 0 &&
+                r.top >= 0 &&
+                r.right <= window.innerWidth &&
+                r.bottom <= window.innerHeight,
+            };
+          });
+        });
+        if (res.length !== 2) {
+          failures.push(`[step8 ${label}] Expected 2 butterflies, got ${res.length}`);
+        }
+        for (const b of res) {
+          if (b.pointerEvents !== 'none') {
+            failures.push(`[step8 ${label}] Butterfly must have pointer-events: none`);
+          }
+          if (!b.inBounds) {
+            failures.push(`[step8 ${label}] Butterfly went off-screen`);
+          }
+        }
+      }
+
+      await checkButterfliesOnScreen('initial');
+      await page.evaluate(() => window.scrollTo(0, 400));
+      await page.waitForTimeout(100);
+      await checkButterfliesOnScreen('after-scroll');
+      await page.setViewportSize({ width: 360, height: 800 });
+      await page.waitForTimeout(100);
+      await checkButterfliesOnScreen('after-resize');
+
+      // Links stay clickable
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.click('#email-btn');
+      const emailText = await page.textContent('#email-btn');
+      if (emailText?.trim() !== 'sampurngupta.work@gmail.com') {
+        failures.push('[step8] Links/buttons should remain clickable with butterflies present');
       }
       await ctx.close();
     }

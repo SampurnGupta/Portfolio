@@ -10,11 +10,13 @@ const ROOT = path.resolve(__dirname, '..');
 const CHECKS_DIR = path.join(ROOT, '.checks');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 1 : 0));
+const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 2 : 0));
 const VIEWPORTS = [
+  { name: '320', width: 320, height: 800 },
   { name: '360', width: 360, height: 800 },
   { name: '768', width: 768, height: 1024 },
   { name: '1440', width: 1440, height: 900 },
+  { name: '1920', width: 1920, height: 1080 },
 ];
 
 const MIME_TYPES = {

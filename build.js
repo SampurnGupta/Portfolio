@@ -206,6 +206,39 @@ function renderPhotos(photos) {
     .join('\n');
 }
 
+function renderSeasonStyles(seasons) {
+  return seasons.order
+    .map((key) => {
+      const p = seasons.items?.[key]?.palette;
+      if (!p) return '';
+      return `:root[data-season="${escapeHtml(key)}"] {
+  --bg: ${p.bg};
+  --sky-gradient: ${p.sky};
+  --text: ${p.text};
+  --muted: ${p.muted};
+  --accent: ${p.accent};
+  --border: ${p.border};
+  --surface: ${p.surface};
+  --hover-bg: ${p.hoverBg};
+  --bloom-1: ${p.bloom1};
+  --bloom-2: ${p.bloom2};
+  --stem: ${p.stem};
+  --butterfly-tint: ${p.butterfly};
+}`;
+    })
+    .join('\n');
+}
+
+function renderSeasonChooser(seasons) {
+  return seasons.order
+    .map((key, idx) => {
+      const item = seasons.items?.[key];
+      const label = item?.label || key;
+      return `<button type="button" role="radio" class="season-btn" data-season="${escapeHtml(key)}" aria-checked="${idx === 0 ? 'true' : 'false'}" tabindex="${idx === 0 ? '0' : '-1'}">${escapeHtml(label)}</button>`;
+    })
+    .join('\n            ');
+}
+
 function renderFooterLinks(content) {
   const social = content.meta?.social || {};
   const links = [];
@@ -250,12 +283,30 @@ function build() {
 
   const template = fs.readFileSync(TEMPLATE_PATH, 'utf8');
 
+  const seasonConfigJson = JSON.stringify({
+    order: content.seasons.order,
+    defaultByMonth: content.seasons.defaultByMonth,
+    items: Object.fromEntries(
+      content.seasons.order.map((k) => [
+        k,
+        {
+          label: content.seasons.items[k].label,
+          weather: content.seasons.items[k].weather,
+          palette: content.seasons.items[k].palette,
+        },
+      ])
+    ),
+  });
+
   const html = template
     .replaceAll('{{TITLE}}', escapeHtml(`${content.meta.name} · ${content.meta.role}`))
     .replaceAll('{{DESCRIPTION}}', escapeHtml(content.meta.intro))
+    .replace('{{SEASON_STYLES}}', renderSeasonStyles(content.seasons))
+    .replace('{{SEASON_CONFIG}}', seasonConfigJson)
     .replaceAll('{{NAME}}', escapeHtml(content.meta.name))
     .replaceAll('{{ROLE}}', escapeHtml(content.meta.role))
     .replaceAll('{{LOCATION}}', escapeHtml(content.meta.location || ''))
+    .replace('{{SEASON_CHOOSER}}', renderSeasonChooser(content.seasons))
     .replaceAll('{{INTRO}}', escapeHtml(content.meta.intro))
     .replace('{{INTRO_LINKS}}', renderIntroLinks(content))
     .replace('{{SECTIONS_HTML}}', renderSections(content.sections))

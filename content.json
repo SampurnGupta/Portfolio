@@ -51,27 +51,97 @@
       "winter": {
         "label": "Winter",
         "months": "Dec – Feb",
-        "weather": "snow"
+        "weather": "snow",
+        "palette": {
+          "bg": "#0f1021",
+          "sky": "linear-gradient(180deg, #0b0c1a 0%, #171530 45%, #0f1021 100%)",
+          "text": "#eceaf8",
+          "muted": "#b4b0d2",
+          "accent": "#c4b5fd",
+          "border": "rgba(236, 234, 248, 0.16)",
+          "surface": "rgba(236, 234, 248, 0.06)",
+          "hoverBg": "rgba(196, 181, 253, 0.14)",
+          "bloom1": "#e0e7ff",
+          "bloom2": "#c4b5fd",
+          "stem": "#64748b",
+          "butterfly": "#c4b5fd"
+        }
       },
       "spring": {
         "label": "Spring",
         "months": "Mar",
-        "weather": "petals"
+        "weather": "petals",
+        "palette": {
+          "bg": "#fbf4f5",
+          "sky": "linear-gradient(180deg, #f9e6ea 0%, #f5f9f2 48%, #fbf4f5 100%)",
+          "text": "#1f2a22",
+          "muted": "#4a5d4f",
+          "accent": "#1b6e42",
+          "border": "rgba(31, 42, 34, 0.14)",
+          "surface": "rgba(31, 42, 34, 0.05)",
+          "hoverBg": "rgba(27, 110, 66, 0.10)",
+          "bloom1": "#f472b6",
+          "bloom2": "#fbcfe8",
+          "stem": "#3f7d58",
+          "butterfly": "#db2777"
+        }
       },
       "summer": {
         "label": "Summer",
         "months": "Apr – Jun",
-        "weather": "motes"
+        "weather": "motes",
+        "palette": {
+          "bg": "#fdf6ec",
+          "sky": "linear-gradient(180deg, #fce8cb 0%, #fdf3e3 45%, #fdf6ec 100%)",
+          "text": "#2a1f0e",
+          "muted": "#634d34",
+          "accent": "#b45309",
+          "border": "rgba(42, 31, 14, 0.14)",
+          "surface": "rgba(42, 31, 14, 0.04)",
+          "hoverBg": "rgba(180, 83, 9, 0.10)",
+          "bloom1": "#f59e0b",
+          "bloom2": "#fde68a",
+          "stem": "#5c7a3b",
+          "butterfly": "#d97706"
+        }
       },
       "monsoon": {
         "label": "Monsoon",
         "months": "Jul – Sep",
-        "weather": "rain"
+        "weather": "rain",
+        "palette": {
+          "bg": "#eef3f7",
+          "sky": "linear-gradient(180deg, #dbe6ef 0%, #e7eff5 45%, #eef3f7 100%)",
+          "text": "#14222e",
+          "muted": "#42586b",
+          "accent": "#1d4ed8",
+          "border": "rgba(20, 34, 46, 0.14)",
+          "surface": "rgba(20, 34, 46, 0.05)",
+          "hoverBg": "rgba(29, 78, 216, 0.10)",
+          "bloom1": "#60a5fa",
+          "bloom2": "#bfdbfe",
+          "stem": "#336666",
+          "butterfly": "#2563eb"
+        }
       },
       "autumn": {
         "label": "Autumn",
         "months": "Oct – Nov",
-        "weather": "leaves"
+        "weather": "leaves",
+        "palette": {
+          "bg": "#fbf0e6",
+          "sky": "linear-gradient(180deg, #f6dec9 0%, #f9e9da 45%, #fbf0e6 100%)",
+          "text": "#2b170b",
+          "muted": "#6b442b",
+          "accent": "#b83c08",
+          "border": "rgba(43, 23, 11, 0.14)",
+          "surface": "rgba(43, 23, 11, 0.05)",
+          "hoverBg": "rgba(184, 60, 8, 0.10)",
+          "bloom1": "#ea580c",
+          "bloom2": "#fdba74",
+          "stem": "#7c4a2d",
+          "butterfly": "#c2410c"
+        }
       }
     }
   },

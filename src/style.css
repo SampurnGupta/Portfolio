@@ -53,8 +53,17 @@ body {
   font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
   line-height: 1.65;
   background-color: var(--bg);
+  background-image: var(--sky-gradient, none);
+  background-repeat: no-repeat;
   color: var(--text);
   overflow-x: clip;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, a, button, .entry-toggle, .skill-interactive {
+    transition: none !important;
+  }
 }
 
 .page-shell {
@@ -102,6 +111,40 @@ body {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+.season-chooser {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.season-btn {
+  min-height: 44px;
+  padding: 0 0.65rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.season-btn:hover {
+  color: var(--text);
+  background-color: var(--hover-bg);
+}
+
+.season-btn[aria-checked="true"] {
+  background-color: var(--accent);
+  color: var(--bg);
 }
 
 .intro-text {

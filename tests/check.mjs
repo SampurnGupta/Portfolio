@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CHECKS_DIR = path.join(ROOT, '.checks');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 3 : 0));
+const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 4 : 0));
 const VIEWPORTS = [
   { name: '320', width: 320, height: 800 },
   { name: '360', width: 360, height: 800 },
@@ -247,6 +247,73 @@ async function run() {
       const matchText = await page.textContent('#skill-matches');
       if (!matchText?.includes('Tangent')) {
         failures.push(`[step3] Skill lookup for fastapi should mention Tangent, got "${matchText}"`);
+      }
+
+      await ctx.close();
+    }
+
+    if (STEP >= 4) {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const page = await ctx.newPage();
+
+      // Test ?season=winter query param
+      await page.goto(`${srv.url}/?season=winter`, { waitUntil: 'networkidle' });
+      const winterAttr = await page.getAttribute('html', 'data-season');
+      if (winterAttr !== 'winter') {
+        failures.push(`[step4] Expected ?season=winter to set data-season="winter", got "${winterAttr}"`);
+      }
+
+      // Check 4.5:1 contrast across all 5 seasons
+      const seasons = ['winter', 'spring', 'summer', 'monsoon', 'autumn'];
+      for (const s of seasons) {
+        await page.click(`.season-btn[data-season="${s}"]`);
+        await page.waitForTimeout(450);
+        const contrast = await page.evaluate(() => {
+          function parseRgb(str) {
+            const m = str.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+            return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [0, 0, 0];
+          }
+          function lum([r, g, b]) {
+            const [rs, gs, bs] = [r, g, b].map((c) => {
+              const v = c / 255;
+              return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+            });
+            return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+          }
+          function ratio(c1, c2) {
+            const l1 = lum(c1);
+            const l2 = lum(c2);
+            return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+          }
+          const bodyStyle = getComputedStyle(document.body);
+          const mutedEl = document.querySelector('.site-role');
+          const mutedStyle = mutedEl ? getComputedStyle(mutedEl) : bodyStyle;
+          const bg = parseRgb(bodyStyle.backgroundColor);
+          const text = parseRgb(bodyStyle.color);
+          const muted = parseRgb(mutedStyle.color);
+          return { textRatio: ratio(text, bg), mutedRatio: ratio(muted, bg) };
+        });
+        if (contrast.textRatio < 4.5 || contrast.mutedRatio < 4.5) {
+          failures.push(
+            `[step4] Contrast failed for ${s}: text=${contrast.textRatio.toFixed(2)}, muted=${contrast.mutedRatio.toFixed(2)}`
+          );
+        }
+      }
+
+      // Reload persistence check (remove query param so localStorage is tested)
+      await page.click('.season-btn[data-season="spring"]');
+      await page.goto(srv.url, { waitUntil: 'networkidle' });
+      const persisted = await page.getAttribute('html', 'data-season');
+      if (persisted !== 'spring') {
+        failures.push(`[step4] Expected persisted season "spring" after reload, got "${persisted}"`);
+      }
+
+      // Keyboard arrow navigation
+      await page.focus('.season-btn[data-season="spring"]');
+      await page.keyboard.press('ArrowRight');
+      const afterArrow = await page.getAttribute('html', 'data-season');
+      if (afterArrow !== 'summer') {
+        failures.push(`[step4] Expected ArrowRight from spring to select summer, got "${afterArrow}"`);
       }
 
       await ctx.close();

@@ -7,6 +7,25 @@
   <meta name="description" content="{{DESCRIPTION}}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
+  <style id="season-palettes">{{SEASON_STYLES}}</style>
+  <script>
+    window.__SEASON_CONFIG__ = {{SEASON_CONFIG}};
+    (function () {
+      var cfg = window.__SEASON_CONFIG__;
+      var p = new URLSearchParams(location.search).get('season');
+      var s = (p && cfg.order.indexOf(p) !== -1) ? p : null;
+      if (!s) {
+        try {
+          var saved = localStorage.getItem('portfolio-season');
+          if (saved && cfg.order.indexOf(saved) !== -1) s = saved;
+        } catch (e) {}
+      }
+      if (!s) {
+        s = cfg.defaultByMonth[String(new Date().getMonth())] || 'summer';
+      }
+      document.documentElement.setAttribute('data-season', s);
+    })();
+  </script>
 </head>
 <body>
   <div class="page-shell">
@@ -18,7 +37,9 @@
         </div>
         <div class="header-meta">
           <span id="india-time" class="india-time" aria-label="Current time in India"></span>
-          <div id="season-chooser" class="season-chooser"></div>
+          <div id="season-chooser" class="season-chooser" role="radiogroup" aria-label="Season">
+            {{SEASON_CHOOSER}}
+          </div>
         </div>
       </div>
     </header>
@@ -62,6 +83,7 @@
       </div>
     </footer>
   </div>
+  <script src="/theme.js" defer></script>
   <script src="/details.js" defer></script>
 </body>
 </html>

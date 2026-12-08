@@ -19,8 +19,8 @@
         setTimeout(() => {
           scriptsEl.textContent = names[idx];
           scriptsEl.style.opacity = '1';
-        }, 250);
-      }, 3200);
+        }, 140);
+      }, 1800);
     }
   }
 

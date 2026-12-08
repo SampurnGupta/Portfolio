@@ -45,9 +45,10 @@
     </div>
     <nav class="top-nav" aria-label="Season and weather controls">
       <div id="season-chooser" class="season-chooser" role="radiogroup" aria-label="Season">
-        <span class="season-thumb" aria-hidden="true"></span>
+        <span class="season-track" aria-hidden="true"></span>
+        <span id="season-thumb" class="season-thumb" aria-hidden="true">❄️</span>
         {{SEASON_CHOOSER}}
-        <span id="season-popup" class="season-popup" role="status" aria-live="polite"></span>
+        <span id="season-label" class="season-label" aria-live="polite">Winter</span>
       </div>
       <button type="button" id="weather-toggle" class="weather-toggle" aria-pressed="true" aria-label="Toggle falling weather">Weather: on</button>
     </nav>

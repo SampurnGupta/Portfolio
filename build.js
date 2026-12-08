@@ -252,19 +252,11 @@ function renderResumePill(content) {
 }
 
 function renderSeasonChooser(seasons) {
-  const icons = {
-    winter: '❄️',
-    spring: '🌸',
-    summer: '☀️',
-    monsoon: '🌧️',
-    autumn: '🍂',
-  };
   return seasons.order
     .map((key, idx) => {
       const item = seasons.items?.[key];
       const label = item?.label || key;
-      const icon = icons[key] || '🌿';
-      return `<button type="button" role="radio" class="season-btn" data-season="${escapeHtml(key)}" data-index="${idx}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}" aria-checked="${idx === 0 ? 'true' : 'false'}" tabindex="${idx === 0 ? '0' : '-1'}"><span class="season-icon" aria-hidden="true">${icon}</span></button>`;
+      return `<button type="button" role="radio" class="season-btn" data-season="${escapeHtml(key)}" data-index="${idx}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}" aria-checked="${idx === 0 ? 'true' : 'false'}" tabindex="${idx === 0 ? '0' : '-1'}"><span class="season-dot" aria-hidden="true"></span></button>`;
     })
     .join('\n            ');
 }

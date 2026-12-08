@@ -307,19 +307,16 @@
         const same = prev && prev.ch !== ' ';
         const l = { ch, id: uid++, x: cx, y: baselineY, tw: w, ws: same ? prev.ws : 4021 + idx * 17, wi: same ? prev.wi + 1 : 0, prev: same ? prev : null };
         const E = []; let k0 = 0; const nid = () => l.id * 100 + (k0++);
-        // Lighter, airier garden density on the name so the letters breathe cleanly
-        const p = { roseP: 0.42, leafy: 0.55, dens: 0.55, lean: (r() - 0.5) * 0.35, big: 0.72, curvy: 0.85, bridgeP: 0.3, w: widths[idx] };
-        const inX = () => (r() - 0.5) * widths[idx] * 0.6;
-        const shouldSprout = idx === 0 || idx === text.length - 1 || idx % 3 === 0;
-        if (shouldSprout) {
-          growElement(r, E, nid, p, { base: [inX(), -0.55 - r() * 0.15], dir: -Math.PI / 2 + (r() - 0.5) * 0.55, len: 0.42 + r() * 0.25, d0: idx * 55, tip: idx === 0 || idx === text.length - 1 ? 'rose' : null });
-        }
-        if (l.prev && idx % 4 === 2 && r() < p.bridgeP) {
+        const p = { roseP: 0.48, leafy: 0.9, dens: 0.95, lean: (r() - 0.5) * 0.4, big: 1.0, curvy: 0.95, bridgeP: 0.55, w: widths[idx] };
+        const inX = () => (r() - 0.5) * widths[idx] * 0.7;
+        growElement(r, E, nid, p, { base: [inX(), -0.15 - r() * 0.3], dir: -Math.PI / 2 + (r() - 0.5) * 0.65, len: 0.55 + r() * 0.45, d0: idx * 55, tip: idx === 0 ? 'rose' : null });
+        if (r() < 0.35) growElement(r, E, nid, p, { base: [inX(), -0.05], dir: Math.PI / 2 + (r() - 0.5) * 0.6, len: 0.28 + r() * 0.2, d0: idx * 55 + 120, depth: 1 });
+        if (l.prev && r() < p.bridgeP) {
           const px = -((widths[idx - 1] + widths[idx]) / 2);
-          const a = [inX(), -0.55], b = [px + (r() - 0.5) * 0.15, -0.55];
-          const bulge = -0.25 - r() * 0.2, dx = b[0] - a[0];
-          const P = bez(a, [a[0] + dx * 0.15, a[1] + bulge], [b[0] - dx * 0.15, b[1] + bulge * 0.9], b, 28);
-          growElement(r, E, nid, p, { pts: P, len: Math.abs(dx) + Math.abs(bulge), d0: idx * 55 + 80, tip: 'curl' });
+          const a = [inX(), -0.1 - r() * 0.45], b = [px + (r() - 0.5) * 0.2, -0.1 - r() * 0.45];
+          const bulge = -0.35 - r() * 0.35, dx = b[0] - a[0];
+          const P = bez(a, [a[0] + dx * 0.15, a[1] + bulge], [b[0] - dx * 0.15, b[1] + bulge * 0.9], b, 32);
+          growElement(r, E, nid, p, { pts: P, len: Math.abs(dx) + Math.abs(bulge), d0: idx * 55 + 80, tip: r() < 0.5 ? 'curl' : 'rose' });
         }
         l.els = E;
         prev = l;

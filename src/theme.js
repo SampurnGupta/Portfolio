@@ -2,9 +2,17 @@
   const STORAGE_KEY = 'portfolio-season';
   const cfg = window.__SEASON_CONFIG__ || {};
   const order = Array.isArray(cfg.order) ? cfg.order : ['winter', 'spring', 'summer', 'monsoon', 'autumn'];
+  const ICONS = {
+    winter: '❄️',
+    spring: '🌸',
+    summer: '☀️',
+    monsoon: '🌧️',
+    autumn: '🍂',
+  };
+
   const chooser = document.getElementById('season-chooser');
-  const popup = document.getElementById('season-popup');
-  let popupTimer = 0;
+  const thumb = document.getElementById('season-thumb');
+  const labelEl = document.getElementById('season-label');
 
   function getInitialSeason() {
     const params = new URLSearchParams(window.location.search);
@@ -23,23 +31,23 @@
     return mapped && order.includes(mapped) ? mapped : 'summer';
   }
 
-  function showPopup(season) {
-    if (!popup) return;
-    const label = cfg.items?.[season]?.label || season;
-    popup.textContent = label;
-    popup.classList.add('is-visible');
-    clearTimeout(popupTimer);
-    popupTimer = setTimeout(() => {
-      popup.classList.remove('is-visible');
-    }, 1500);
-  }
-
-  function applySeason(season, { persist = true, announce = false } = {}) {
+  function applySeason(season, { persist = true, pop = false } = {}) {
     if (!order.includes(season)) return;
     const idx = order.indexOf(season);
     document.documentElement.setAttribute('data-season', season);
 
     if (chooser) chooser.style.setProperty('--season-idx', String(idx));
+    if (thumb) {
+      thumb.textContent = ICONS[season] || '🌿';
+      if (pop) {
+        thumb.classList.remove('is-pop');
+        void thumb.offsetWidth;
+        thumb.classList.add('is-pop');
+      }
+    }
+    if (labelEl) {
+      labelEl.textContent = cfg.items?.[season]?.label || season;
+    }
 
     if (persist) {
       try {
@@ -56,7 +64,6 @@
       btn.tabIndex = isSelected ? 0 : -1;
     });
 
-    if (announce) showPopup(season);
     window.dispatchEvent(new CustomEvent('seasonchange', { detail: { season } }));
   }
 
@@ -65,7 +72,7 @@
     buttons.forEach((btn, idx) => {
       btn.addEventListener('click', () => {
         const s = btn.getAttribute('data-season');
-        if (s) applySeason(s, { persist: true, announce: true });
+        if (s) applySeason(s, { persist: true, pop: true });
       });
 
       btn.addEventListener('keydown', (e) => {
@@ -84,13 +91,11 @@
           const nextBtn = buttons[nextIdx];
           const s = nextBtn.getAttribute('data-season');
           nextBtn.focus();
-          if (s) applySeason(s, { persist: true, announce: true });
+          if (s) applySeason(s, { persist: true, pop: true });
         }
       });
     });
-  }
 
-  if (chooser) {
     let dragging = false;
     const pickFromPointer = (clientX) => {
       const rect = chooser.getBoundingClientRect();
@@ -98,7 +103,7 @@
       const idx = Math.min(order.length - 1, Math.floor(rel * order.length));
       const s = order[idx];
       if (s && s !== document.documentElement.getAttribute('data-season')) {
-        applySeason(s, { persist: true, announce: true });
+        applySeason(s, { persist: true, pop: true });
       }
     };
     chooser.addEventListener('pointerdown', (e) => {
@@ -118,5 +123,5 @@
   }
 
   const initial = document.documentElement.getAttribute('data-season') || getInitialSeason();
-  applySeason(initial, { persist: false, announce: false });
+  applySeason(initial, { persist: false, pop: false });
 })();

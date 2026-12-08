@@ -10,6 +10,7 @@
   <style id="season-palettes">{{SEASON_STYLES}}</style>
   <script>
     window.__SEASON_CONFIG__ = {{SEASON_CONFIG}};
+    window.__TERMINAL_LINES__ = {{TERMINAL_LINES}};
     (function () {
       var cfg = window.__SEASON_CONFIG__;
       var p = new URLSearchParams(location.search).get('season');
@@ -89,6 +90,7 @@
   <script src="/theme.js" defer></script>
   <script type="module" src="/weather.js"></script>
   <script src="/garden.js" defer></script>
+  <script src="/terminal.js" defer></script>
   <script src="/details.js" defer></script>
 </body>
 </html>

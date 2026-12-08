@@ -1,0 +1,103 @@
+(function () {
+  const SESSION_KEY = 'portfolio-welcome-seen';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lines = Array.isArray(window.__TERMINAL_LINES__) ? window.__TERMINAL_LINES__ : [];
+
+  if (reducedMotion || lines.length === 0) return;
+  try {
+    if (sessionStorage.getItem(SESSION_KEY) === '1') return;
+  } catch {
+    // Continue if sessionStorage is unavailable
+  }
+
+  const overlay = document.createElement('div');
+  overlay.id = 'terminal-welcome';
+  overlay.className = 'terminal-welcome';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Terminal welcome');
+
+  const box = document.createElement('div');
+  box.className = 'terminal-box';
+
+  const body = document.createElement('div');
+  body.className = 'terminal-body';
+  box.appendChild(body);
+
+  const skipBtn = document.createElement('button');
+  skipBtn.type = 'button';
+  skipBtn.id = 'terminal-skip';
+  skipBtn.className = 'terminal-skip';
+  skipBtn.textContent = 'skip →';
+  box.appendChild(skipBtn);
+
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+
+  let closed = false;
+  const timers = [];
+
+  function closeWelcome() {
+    if (closed) return;
+    closed = true;
+    timers.forEach(clearTimeout);
+    window.removeEventListener('keydown', onKeySkip);
+    try {
+      sessionStorage.setItem(SESSION_KEY, '1');
+    } catch {
+      // Ignore storage errors
+    }
+    overlay.classList.add('is-closing');
+    setTimeout(() => {
+      overlay.remove();
+    }, 240);
+  }
+
+  function onKeySkip() {
+    closeWelcome();
+  }
+
+  skipBtn.addEventListener('click', closeWelcome);
+  overlay.addEventListener('click', closeWelcome);
+  window.addEventListener('keydown', onKeySkip, { once: true });
+
+  // Grow garden border around the terminal box
+  requestAnimationFrame(() => {
+    if (window.PortfolioGarden && typeof window.PortfolioGarden.growBorderGarden === 'function') {
+      window.PortfolioGarden.growBorderGarden(box, true);
+    }
+  });
+
+  // Total sequence runs in ~2.9s + 550ms pause = ~3.45s (< 4s)
+  let elapsed = 80;
+  lines.forEach((pair) => {
+    const cmdLine = document.createElement('div');
+    cmdLine.className = 'terminal-cmd';
+    body.appendChild(cmdLine);
+
+    const cmdText = String(pair.cmd || '');
+    for (let i = 0; i < cmdText.length; i++) {
+      const ch = cmdText[i];
+      timers.push(
+        setTimeout(() => {
+          if (!closed) cmdLine.textContent += ch;
+        }, elapsed)
+      );
+      elapsed += 22;
+    }
+
+    elapsed += 140;
+    const outLine = document.createElement('div');
+    outLine.className = 'terminal-out';
+    body.appendChild(outLine);
+    timers.push(
+      setTimeout(() => {
+        if (!closed) outLine.textContent = String(pair.out || '');
+      }, elapsed)
+    );
+    elapsed += 360;
+  });
+
+  // Short pause at the end, then dismiss (< 4s total)
+  timers.push(setTimeout(closeWelcome, Math.min(3500, elapsed + 500)));
+})();

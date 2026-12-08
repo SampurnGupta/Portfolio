@@ -303,6 +303,7 @@ function build() {
     .replaceAll('{{DESCRIPTION}}', escapeHtml(content.meta.intro))
     .replace('{{SEASON_STYLES}}', renderSeasonStyles(content.seasons))
     .replace('{{SEASON_CONFIG}}', seasonConfigJson)
+    .replace('{{TERMINAL_LINES}}', JSON.stringify(content.terminal.lines))
     .replaceAll('{{NAME}}', escapeHtml(content.meta.name))
     .replaceAll('{{ROLE}}', escapeHtml(content.meta.role))
     .replaceAll('{{LOCATION}}', escapeHtml(content.meta.location || ''))

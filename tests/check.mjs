@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CHECKS_DIR = path.join(ROOT, '.checks');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 6 : 0));
+const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 7 : 0));
 const VIEWPORTS = [
   { name: '320', width: 320, height: 800 },
   { name: '360', width: 360, height: 800 },
@@ -149,7 +149,12 @@ async function run() {
       });
 
       await page.goto(srv.url, { waitUntil: 'networkidle' });
-      await page.waitForTimeout(1600);
+      if (STEP >= 7) {
+        // Wait for terminal welcome to auto-dismiss (< 4s)
+        await page.waitForTimeout(3900);
+      } else {
+        await page.waitForTimeout(1600);
+      }
 
       const hasHorizontalScroll = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth
@@ -204,6 +209,7 @@ async function run() {
 
     if (STEP >= 3) {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await ctx.addInitScript(() => sessionStorage.setItem('portfolio-welcome-seen', '1'));
       const page = await ctx.newPage();
       await page.goto(srv.url, { waitUntil: 'networkidle' });
 
@@ -254,6 +260,7 @@ async function run() {
 
     if (STEP >= 4) {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await ctx.addInitScript(() => sessionStorage.setItem('portfolio-welcome-seen', '1'));
       const page = await ctx.newPage();
 
       // Test ?season=winter query param
@@ -321,6 +328,7 @@ async function run() {
 
     if (STEP >= 5) {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await ctx.addInitScript(() => sessionStorage.setItem('portfolio-welcome-seen', '1'));
       const page = await ctx.newPage();
       await page.goto(`${srv.url}/?season=winter`, { waitUntil: 'networkidle' });
 
@@ -363,9 +371,15 @@ async function run() {
 
     if (STEP >= 6) {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await ctx.addInitScript(() => sessionStorage.setItem('portfolio-welcome-seen', '1'));
       const page = await ctx.newPage();
       await page.goto(srv.url, { waitUntil: 'networkidle' });
-      await page.waitForTimeout(1600);
+      if (STEP >= 7) {
+        // Wait for terminal welcome to auto-dismiss (< 4s)
+        await page.waitForTimeout(3900);
+      } else {
+        await page.waitForTimeout(1600);
+      }
 
       const gardenInfo = await page.evaluate(() => {
         const heading = document.getElementById('garden-name');
@@ -403,6 +417,36 @@ async function run() {
         failures.push('[step6] Garden SVG must sit behind name text with pointer-events: none');
       }
 
+      await ctx.close();
+    }
+
+    if (STEP >= 7) {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const page = await ctx.newPage();
+      await page.goto(srv.url, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+
+      // Terminal welcome is visible with garden border SVG
+      const termVisible = await page.locator('#terminal-welcome').isVisible();
+      const borderSvg = await page.locator('#terminal-welcome .garden-border-svg').count();
+      if (!termVisible || borderSvg !== 1) {
+        failures.push('[step7] Terminal welcome and its garden border SVG should be visible on first load');
+      }
+      await page.screenshot({ path: path.join(CHECKS_DIR, 'step7-terminal.png') });
+
+      // Skip works
+      await page.click('#terminal-skip');
+      await page.waitForTimeout(350);
+      if ((await page.locator('#terminal-welcome').count()) !== 0) {
+        failures.push('[step7] Terminal welcome should dismiss on skip');
+      }
+
+      // Absent on second load in same session
+      await page.reload({ waitUntil: 'networkidle' });
+      await page.waitForTimeout(200);
+      if ((await page.locator('#terminal-welcome').count()) !== 0) {
+        failures.push('[step7] Terminal welcome should be absent on second load in same session');
+      }
       await ctx.close();
     }
   } finally {

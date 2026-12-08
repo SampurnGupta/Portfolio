@@ -120,6 +120,7 @@ body {
   align-items: center;
   gap: 0.45rem;
   flex-wrap: wrap;
+  padding-bottom: 1.15rem;
 }
 
 .site-header {
@@ -212,7 +213,6 @@ body {
   border: 1px solid var(--border);
   background: var(--surface);
   backdrop-filter: blur(8px);
-  margin-bottom: 1.15rem;
   cursor: grab;
 }
 
@@ -406,6 +406,13 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
   align-items: baseline;
   gap: 0.5rem 1.25rem;
   flex-wrap: wrap;
+  min-height: 44px;
+  padding: 0.35rem 0;
+}
+
+.entry-toggle .entry-row {
+  min-height: 0;
+  padding: 0;
 }
 
 .entry-main {

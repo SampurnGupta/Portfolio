@@ -24,7 +24,7 @@
     }
   }
 
-  // 2. Expandable rows (progressive enhancement: open by default with JS off)
+  // 2. Expandable rows (click/tap/Enter/Space + hover-to-preview for Projects & Education)
   const toggles = document.querySelectorAll('.entry-toggle[aria-controls]');
   toggles.forEach((btn) => {
     const panelId = btn.getAttribute('aria-controls');
@@ -33,12 +33,28 @@
 
     btn.setAttribute('aria-expanded', 'false');
     panel.hidden = true;
+    let pinned = false;
 
     btn.addEventListener('click', () => {
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!expanded));
-      panel.hidden = expanded;
+      pinned = !pinned;
+      btn.setAttribute('aria-expanded', String(pinned));
+      panel.hidden = !pinned;
     });
+
+    const item = btn.closest('.entry-item');
+    const inHoverSection = item && item.closest('#section-projects, #section-education');
+    if (inHoverSection) {
+      item.addEventListener('mouseenter', () => {
+        btn.setAttribute('aria-expanded', 'true');
+        panel.hidden = false;
+      });
+      item.addEventListener('mouseleave', () => {
+        if (!pinned) {
+          btn.setAttribute('aria-expanded', 'false');
+          panel.hidden = true;
+        }
+      });
+    }
   });
 
   // 3. Skill lookup

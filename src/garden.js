@@ -307,14 +307,14 @@
         const same = prev && prev.ch !== ' ';
         const l = { ch, id: uid++, x: cx, y: baselineY, tw: w, ws: same ? prev.ws : 4021 + idx * 17, wi: same ? prev.wi + 1 : 0, prev: same ? prev : null };
         const E = []; let k0 = 0; const nid = () => l.id * 100 + (k0++);
-        const p = { roseP: 0.40, leafy: 0.72, dens: 0.78, lean: (r() - 0.5) * 0.4, big: 0.88, curvy: 0.92, bridgeP: 0.42, w: widths[idx] };
+        const p = { roseP: 0.44, leafy: 0.82, dens: 0.86, lean: (r() - 0.5) * 0.4, big: 0.94, curvy: 0.94, bridgeP: 0.48, w: widths[idx] };
         const inX = () => (r() - 0.5) * widths[idx] * 0.7;
-        growElement(r, E, nid, p, { base: [inX(), -0.18 - r() * 0.28], dir: -Math.PI / 2 + (r() - 0.5) * 0.6, len: 0.5 + r() * 0.4, d0: idx * 55, tip: idx === 0 ? 'rose' : null });
-        if (r() < 0.22) growElement(r, E, nid, p, { base: [inX(), -0.05], dir: Math.PI / 2 + (r() - 0.5) * 0.55, len: 0.24 + r() * 0.18, d0: idx * 55 + 120, depth: 1 });
+        growElement(r, E, nid, p, { base: [inX(), -0.16 - r() * 0.28], dir: -Math.PI / 2 + (r() - 0.5) * 0.62, len: 0.52 + r() * 0.42, d0: idx * 55, tip: idx === 0 ? 'rose' : null });
+        if (r() < 0.28) growElement(r, E, nid, p, { base: [inX(), -0.05], dir: Math.PI / 2 + (r() - 0.5) * 0.55, len: 0.26 + r() * 0.18, d0: idx * 55 + 120, depth: 1 });
         if (l.prev && r() < p.bridgeP) {
           const px = -((widths[idx - 1] + widths[idx]) / 2);
-          const a = [inX(), -0.12 - r() * 0.4], b = [px + (r() - 0.5) * 0.2, -0.12 - r() * 0.4];
-          const bulge = -0.32 - r() * 0.3, dx = b[0] - a[0];
+          const a = [inX(), -0.11 - r() * 0.42], b = [px + (r() - 0.5) * 0.2, -0.11 - r() * 0.42];
+          const bulge = -0.34 - r() * 0.32, dx = b[0] - a[0];
           const P = bez(a, [a[0] + dx * 0.15, a[1] + bulge], [b[0] - dx * 0.15, b[1] + bulge * 0.9], b, 32);
           growElement(r, E, nid, p, { pts: P, len: Math.abs(dx) + Math.abs(bulge), d0: idx * 55 + 80, tip: r() < 0.5 ? 'curl' : 'rose' });
         }
@@ -425,23 +425,30 @@
     const S = 52;
     const r = rng(9001);
     const anchors = [
-      { x: PAD + 26, y: PAD, dir: -Math.PI * 0.62, tip: 'rose' },
-      { x: PAD + rect.width * 0.36, y: PAD, dir: -Math.PI * 0.45, tip: 'rose' },
-      { x: PAD + rect.width - 26, y: PAD, dir: -Math.PI * 0.35, tip: 'rose' },
-      { x: PAD + rect.width, y: PAD + rect.height * 0.45, dir: -0.15, tip: 'rose' },
-      { x: PAD + rect.width - 30, y: PAD + rect.height, dir: Math.PI * 0.38, tip: 'rose' },
-      { x: PAD + 30, y: PAD + rect.height, dir: Math.PI * 0.62, tip: 'rose' },
-      { x: PAD, y: PAD + rect.height * 0.5, dir: Math.PI + 0.15, tip: 'curl' },
+      { x: PAD + 14, y: PAD, dir: -Math.PI * 0.68, tip: 'rose' },
+      { x: PAD + rect.width * 0.22, y: PAD, dir: -Math.PI * 0.56, tip: 'curl' },
+      { x: PAD + rect.width * 0.42, y: PAD, dir: -Math.PI * 0.48, tip: 'rose' },
+      { x: PAD + rect.width * 0.64, y: PAD, dir: -Math.PI * 0.44, tip: 'rose' },
+      { x: PAD + rect.width * 0.84, y: PAD, dir: -Math.PI * 0.36, tip: 'curl' },
+      { x: PAD + rect.width - 14, y: PAD, dir: -Math.PI * 0.28, tip: 'rose' },
+      { x: PAD + rect.width, y: PAD + rect.height * 0.28, dir: -0.25, tip: 'rose' },
+      { x: PAD + rect.width, y: PAD + rect.height * 0.68, dir: 0.22, tip: 'rose' },
+      { x: PAD + rect.width - 16, y: PAD + rect.height, dir: Math.PI * 0.32, tip: 'rose' },
+      { x: PAD + rect.width * 0.68, y: PAD + rect.height, dir: Math.PI * 0.45, tip: 'curl' },
+      { x: PAD + rect.width * 0.35, y: PAD + rect.height, dir: Math.PI * 0.56, tip: 'rose' },
+      { x: PAD + 16, y: PAD + rect.height, dir: Math.PI * 0.68, tip: 'rose' },
+      { x: PAD, y: PAD + rect.height * 0.72, dir: Math.PI - 0.2, tip: 'rose' },
+      { x: PAD, y: PAD + rect.height * 0.32, dir: Math.PI + 0.2, tip: 'curl' },
     ];
 
-    const p = { roseP: 0.7, leafy: 1.0, dens: 1.0, lean: 0, big: 1.15, curvy: 0.9, bridgeP: 0, w: 1 };
+    const p = { roseP: 0.75, leafy: 1.15, dens: 1.15, lean: 0, big: 1.2, curvy: 0.95, bridgeP: 0, w: 1 };
     const elems = [];
     let k0 = 1;
     const nid = () => k0++;
 
     anchors.forEach((a, idx) => {
       const E = [];
-      growElement(r, E, nid, p, { base: [0, 0], dir: a.dir, len: 0.7 + r() * 0.3, d0: idx * 90, tip: a.tip });
+      growElement(r, E, nid, p, { base: [0, 0], dir: a.dir, len: 0.65 + r() * 0.35, d0: idx * 55, tip: a.tip });
       elems.push({ ox: a.x, oy: a.y, els: E });
     });
 

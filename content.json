@@ -385,10 +385,34 @@
         {
           "title": "B.Tech Computer Science & Engineering",
           "subtitle": "BML Munjal University, Gurugram",
-          "date": "2023–2027",
+          "date": "2023 – 2027",
           "result": "CGPA 8.58/10",
-          "details": [],
+          "details": [
+            "Core coursework in Data Structures, Algorithms, OOP, DBMS, Operating Systems, and Distributed Systems."
+          ],
           "tech": ["dsa", "oop", "dbms", "os", "distributed-systems"],
+          "links": []
+        },
+        {
+          "title": "ISC (Class 12th)",
+          "subtitle": "Lucknow",
+          "date": "2023",
+          "result": "94%",
+          "details": [
+            "Senior Secondary (ISC Board) — 94% aggregate."
+          ],
+          "tech": [],
+          "links": []
+        },
+        {
+          "title": "ICSE (Class 10th)",
+          "subtitle": "Lucknow",
+          "date": "2021",
+          "result": "92.2%",
+          "details": [
+            "Secondary (ICSE Board) — 92.2% aggregate."
+          ],
+          "tech": [],
           "links": []
         }
       ]

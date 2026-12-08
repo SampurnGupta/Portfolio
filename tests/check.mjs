@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CHECKS_DIR = path.join(ROOT, '.checks');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 10 : 0));
+const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 11 : 0));
 const VIEWPORTS = [
   { name: '320', width: 320, height: 800 },
   { name: '360', width: 360, height: 800 },
@@ -580,6 +580,29 @@ async function run() {
           `[step10] Processed photo invalid: format=${outMeta.format}, width=${outMeta.width}, hasExif=${Boolean(outMeta.exif)}`
         );
       }
+    }
+
+    if (STEP >= 11) {
+      const requiredFiles = ['404.html', 'robots.txt', 'sitemap.xml', 'og-image.png', 'favicon.svg'];
+      for (const f of requiredFiles) {
+        if (!fs.existsSync(path.join(DIST_DIR, f))) {
+          failures.push(`[step11] Missing static asset in dist/: ${f}`);
+        }
+      }
+      const ctx = await browser.newContext({ viewport: { width: 360, height: 800 } });
+      const page = await ctx.newPage();
+      await page.goto(srv.url, { waitUntil: 'networkidle' });
+      const hasSeo = await page.evaluate(() => {
+        return Boolean(
+          document.querySelector('link[rel="canonical"]') &&
+            document.querySelector('meta[property="og:title"]') &&
+            document.querySelector('meta[name="twitter:card"]')
+        );
+      });
+      if (!hasSeo) {
+        failures.push('[step11] Missing canonical/OpenGraph/Twitter meta tags');
+      }
+      await ctx.close();
     }
   } finally {
     await browser.close();

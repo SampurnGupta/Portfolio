@@ -8,7 +8,7 @@ let activeInstance = null;
 let weatherEnabled = true;
 
 function getParticleCount() {
-  return window.innerWidth < 640 ? 25 : 50;
+  return window.innerWidth < 640 ? 18 : 45;
 }
 
 function createRainEffect(count) {
@@ -95,6 +95,8 @@ function startWeather(season) {
     case 'winter':
       activeInstance = new FallingSnowflakes({
         count,
+        shapes: ['star', 'dot'],
+        colors: ['#e0e7ff', '#c4b5fd'],
         zIndex: 1,
         opacity: 0.75,
         respectReducedMotion: true,
@@ -173,4 +175,9 @@ reducedMotionQuery.addEventListener('change', () => {
 });
 
 updateToggleUi();
-startWeather(document.documentElement.getAttribute('data-season') || 'summer');
+const initialSeason = document.documentElement.getAttribute('data-season') || 'summer';
+if (document.getElementById('terminal-welcome')) {
+  window.addEventListener('welcomeclosed', () => startWeather(initialSeason), { once: true });
+} else {
+  startWeather(initialSeason);
+}

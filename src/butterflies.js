@@ -97,6 +97,7 @@
     const targetPerch = candidates[Math.floor(Math.random() * candidates.length)] || perches[0];
     b.perch = targetPerch;
     b.flying = true;
+    b.el.classList.add('is-flying');
 
     const startX = b.x;
     const startY = b.y;
@@ -119,6 +120,7 @@
         b.raf = requestAnimationFrame(step);
       } else {
         b.flying = false;
+        b.el.classList.remove('is-flying');
       }
     }
     b.raf = requestAnimationFrame(step);

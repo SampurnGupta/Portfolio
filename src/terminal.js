@@ -50,6 +50,7 @@
     overlay.classList.add('is-closing');
     setTimeout(() => {
       overlay.remove();
+      window.dispatchEvent(new CustomEvent('welcomeclosed'));
     }, 240);
   }
 

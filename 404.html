@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="night">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,12 +17,11 @@
     .err-box {
       width: 100%;
       max-width: 520px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       padding: 24px;
       font-family: var(--font-mono);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     }
     .err-prompt {
       color: var(--accent);
@@ -30,25 +29,27 @@
     }
     .err-msg {
       margin-top: 12px;
-      color: #ff5f56;
-      font-size: 13.5px;
+      color: var(--text);
+      font-size: 0.9rem;
     }
     .err-return {
       margin-top: 20px;
-      font-size: 12.5px;
+      font-size: 0.85rem;
     }
   </style>
 </head>
 <body>
-  <div class="err-box">
+  <main class="err-box">
     <div><span class="err-prompt">$</span> cd <span id="current-path">/404</span></div>
-    <div class="err-msg">bash: /404: No such file or directory</div>
+    <div class="err-msg">bash: <span id="err-path">/404</span>: No such file or directory</div>
     <div class="err-return">
-      &rarr; <a href="/">cd /home/sampurn (return to safety)</a>
+      &rarr; <a href="/">cd /home/sampurn (return to garden)</a>
     </div>
-  </div>
+  </main>
   <script>
-    document.getElementById('current-path').textContent = window.location.pathname;
+    var p = window.location.pathname;
+    document.getElementById('current-path').textContent = p;
+    document.getElementById('err-path').textContent = p;
   </script>
 </body>
 </html>

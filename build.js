@@ -316,6 +316,7 @@ async function build() {
   const html = template
     .replaceAll('{{TITLE}}', escapeHtml(`${content.meta.name} · ${content.meta.role}`))
     .replaceAll('{{DESCRIPTION}}', escapeHtml(content.meta.intro))
+    .replaceAll('{{DOMAIN}}', escapeHtml(content.meta.domain || 'sampurngupta.dev'))
     .replace('{{SEASON_STYLES}}', renderSeasonStyles(content.seasons))
     .replace('{{SEASON_CONFIG}}', seasonConfigJson)
     .replace('{{TERMINAL_LINES}}', JSON.stringify(content.terminal.lines))

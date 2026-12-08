@@ -560,13 +560,15 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
   left: 0;
   z-index: 10;
   pointer-events: none;
-  will-change: transform;
 }
 
 .butterfly svg {
   display: block;
   transform-origin: center;
-  animation: butterfly-flutter 1.6s ease-in-out infinite;
+}
+
+.butterfly.is-flying svg {
+  animation: butterfly-flutter 0.35s ease-in-out infinite;
 }
 
 @keyframes butterfly-flutter {

@@ -244,12 +244,27 @@ function renderSeasonStyles(seasons) {
     .join('\n');
 }
 
+function renderResumePill(content) {
+  if (content.resumeUrl && content.resumeUrl !== 'TODO') {
+    return `<a id="resume-pill" class="resume-pill" href="${escapeHtml(content.resumeUrl)}" target="_blank" rel="noopener noreferrer">Résumé ↗</a>`;
+  }
+  return `<button type="button" id="resume-pill" class="resume-pill" data-todo="true" title="Résumé link pending">Résumé</button>`;
+}
+
 function renderSeasonChooser(seasons) {
+  const icons = {
+    winter: '❄️',
+    spring: '🌸',
+    summer: '☀️',
+    monsoon: '🌧️',
+    autumn: '🍂',
+  };
   return seasons.order
     .map((key, idx) => {
       const item = seasons.items?.[key];
       const label = item?.label || key;
-      return `<button type="button" role="radio" class="season-btn" data-season="${escapeHtml(key)}" aria-checked="${idx === 0 ? 'true' : 'false'}" tabindex="${idx === 0 ? '0' : '-1'}">${escapeHtml(label)}</button>`;
+      const icon = icons[key] || '🌿';
+      return `<button type="button" role="radio" class="season-btn" data-season="${escapeHtml(key)}" data-index="${idx}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}" aria-checked="${idx === 0 ? 'true' : 'false'}" tabindex="${idx === 0 ? '0' : '-1'}"><span class="season-icon" aria-hidden="true">${icon}</span></button>`;
     })
     .join('\n            ');
 }
@@ -323,6 +338,7 @@ async function build() {
     .replaceAll('{{NAME}}', escapeHtml(content.meta.name))
     .replaceAll('{{ROLE}}', escapeHtml(content.meta.role))
     .replaceAll('{{LOCATION}}', escapeHtml(content.meta.location || ''))
+    .replace('{{RESUME_PILL}}', renderResumePill(content))
     .replace('{{SEASON_CHOOSER}}', renderSeasonChooser(content.seasons))
     .replaceAll('{{INTRO}}', escapeHtml(content.meta.intro))
     .replace('{{INTRO_LINKS}}', renderIntroLinks(content))

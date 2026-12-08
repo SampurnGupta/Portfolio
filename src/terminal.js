@@ -99,6 +99,12 @@
     elapsed += 360;
   });
 
-  // Stay an extra ~2.5s after typing finishes so the reader can comfortably read
-  timers.push(setTimeout(closeWelcome, elapsed + 2400));
+  // Wait for user click/tap/keypress to enter (no auto-redirect)
+  timers.push(
+    setTimeout(() => {
+      if (!closed) {
+        skipBtn.textContent = 'click or press any key to enter →';
+      }
+    }, elapsed + 150)
+  );
 })();

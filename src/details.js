@@ -64,7 +64,7 @@
     matchesBox.innerHTML = '';
     const label = document.createElement('span');
     label.className = 'skill-matches-label';
-    label.textContent = `Used in (${skill}): `;
+    label.textContent = `${skill} (Used in): `;
     matchesBox.appendChild(label);
 
     matched.forEach((el, idx) => {
@@ -118,6 +118,18 @@
       }
     });
   }
+  // 4b. Top-left Résumé pill fallback when resumeUrl is TODO
+  const resumePill = document.getElementById('resume-pill');
+  if (resumePill && resumePill.getAttribute('data-todo') === 'true') {
+    resumePill.addEventListener('click', () => {
+      const prev = resumePill.textContent;
+      resumePill.textContent = 'Résumé link coming soon';
+      setTimeout(() => {
+        resumePill.textContent = prev;
+      }, 2200);
+    });
+  }
+
   // 5. Lazy-load Flappy Bird when scrolled near
   const flappyMount = document.getElementById('flappy-mount');
   if (flappyMount) {

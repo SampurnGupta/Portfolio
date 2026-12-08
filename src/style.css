@@ -51,7 +51,7 @@ body {
   padding: 0;
   font-family: var(--font-sans);
   font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
-  line-height: 1.65;
+  line-height: 1.5;
   background-color: var(--bg);
   background-image: var(--sky-gradient, none);
   background-repeat: no-repeat;
@@ -75,6 +75,42 @@ body {
   padding: clamp(2rem, 5vw, 3.75rem) clamp(1.25rem, 4vw, 2.25rem) 4.5rem;
 }
 
+.top-bars {
+  position: relative;
+  z-index: 15;
+}
+
+.top-left-nav {
+  position: fixed;
+  top: 1.25rem;
+  left: 1.5rem;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+}
+
+.resume-pill {
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.resume-pill:hover {
+  background-color: var(--hover-bg);
+  border-color: var(--accent);
+}
+
 .top-nav {
   position: fixed;
   top: 1.25rem;
@@ -87,21 +123,21 @@ body {
 }
 
 .site-header {
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .header-top {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.5rem;
+  gap: 0.35rem;
 }
 
 .name-wrap {
   position: relative;
   display: block;
   width: 100%;
-  padding-top: 2.5rem;
+  padding-top: 2.1rem;
 }
 
 .garden-name-canvas {
@@ -130,18 +166,19 @@ body {
 .name-scripts {
   position: relative;
   z-index: 3;
-  margin: 0.5rem 0 0;
-  font-size: 0.88rem;
+  margin: 0.4rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 0.98rem + 0.45vw, 1.35rem);
   color: var(--muted);
-  letter-spacing: 0.03em;
-  min-height: 1.3em;
+  letter-spacing: 0.02em;
+  min-height: 1.35em;
   transition: opacity 0.35s ease;
 }
 
 .site-role {
   position: relative;
   z-index: 3;
-  margin: 0.25rem 0 0;
+  margin: 0.15rem 0 0;
   color: var(--muted);
   font-size: 0.95rem;
 }
@@ -165,51 +202,103 @@ body {
 }
 
 .season-chooser {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.15rem;
-  padding: 0.15rem;
+  --season-idx: 0;
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(5, 40px);
+  align-items: center;
+  padding: 2px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   backdrop-filter: blur(8px);
 }
 
+.season-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background-color: var(--accent);
+  transform: translateX(calc(var(--season-idx) * 40px));
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
 .season-btn {
+  position: relative;
+  z-index: 2;
+  width: 40px;
   min-height: 44px;
-  padding: 0 0.6rem;
+  padding: 0;
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.season-btn:hover {
   color: var(--text);
-  background-color: var(--hover-bg);
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
-.season-btn[aria-checked="true"] {
-  background-color: var(--accent);
+.season-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+  z-index: 3;
+}
+
+.season-range:active {
+  cursor: grabbing;
+}
+
+.season-popup {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: calc(22px + var(--season-idx) * 40px);
+  transform: translateX(-50%) translateY(-4px);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--text);
   color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease, left 0.22s ease;
+  z-index: 4;
 }
 
-@media (max-width: 900px) {
+.season-popup.is-visible,
+.season-chooser:hover .season-popup:not(:empty) {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 1040px) {
+  .top-bars {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem 0;
+  }
+  .top-left-nav,
   .top-nav {
     position: static;
-    padding: 0.75rem 1.25rem 0;
-    justify-content: flex-end;
   }
   .page-shell {
-    padding-top: 1.25rem;
-  }
-  .season-chooser {
-    border-radius: 16px;
+    padding-top: 0.75rem;
   }
 }
 
@@ -252,8 +341,8 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
 }
 
 .portfolio-section {
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
+  margin-top: 2.35rem;
+  padding-top: 1.35rem;
   border-top: 1px solid var(--border);
 }
 
@@ -261,15 +350,15 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
   font-family: var(--font-serif);
   font-weight: 500;
   font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
-  margin: 0 0 1rem;
+  margin: 0 0 0.65rem;
   color: var(--text);
 }
 
 .entry-item {
-  margin-bottom: 1rem;
-  padding: 0.35rem 0.6rem;
-  margin-left: -0.6rem;
-  margin-right: -0.6rem;
+  margin-bottom: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  margin-left: -0.55rem;
+  margin-right: -0.55rem;
   border-radius: 8px;
 }
 
@@ -366,9 +455,9 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
 .skill-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 0.75rem;
-  margin-bottom: 0.6rem;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.25rem;
 }
 
 .skill-cat {

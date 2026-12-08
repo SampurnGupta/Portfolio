@@ -244,15 +244,21 @@ async function run() {
         failures.push('[step3] First toggle should collapse on Space');
       }
 
-      // Skill lookup: interactive skill shows matches, unmatched skill is plain span
-      const cppTag = await page.locator('.skill-plain', { hasText: 'c++' }).count();
-      if (cppTag === 0) {
-        failures.push('[step3] Unmatched skill "c++" should be plain text');
+      // Skill lookup: every skill is interactive and shows "<skill> (Used in): ..."
+      const plainCount = await page.locator('.skill-plain').count();
+      if (plainCount !== 0) {
+        failures.push(`[step3] Expected 0 unmatched plain skills, got ${plainCount}`);
       }
       await page.click('.skill-interactive[data-skill="fastapi"]');
       const matchText = await page.textContent('#skill-matches');
-      if (!matchText?.includes('Tangent')) {
-        failures.push(`[step3] Skill lookup for fastapi should mention Tangent, got "${matchText}"`);
+      if (!matchText?.includes('fastapi (Used in):') || !matchText?.includes('Tangent')) {
+        failures.push(`[step3] Skill lookup for fastapi invalid: "${matchText}"`);
+      }
+
+      // Top-left Resume pill present
+      const resumePillCount = await page.locator('#resume-pill').count();
+      if (resumePillCount !== 1) {
+        failures.push('[step3] Top-left #resume-pill should be present');
       }
 
       await ctx.close();
@@ -433,8 +439,11 @@ async function run() {
       if (!termVisible || borderCanvas !== 1) {
         failures.push('[step7] Terminal welcome and its Type Garden border canvas should be visible on first load');
       }
-      // Wait 1.5s so roses + Visitor butterfly are visible in screenshot
-      await page.waitForTimeout(1500);
+      // Wait 4.2s to verify terminal welcome stays open until user clicks/presses a key
+      await page.waitForTimeout(4200);
+      if (!(await page.locator('#terminal-welcome').isVisible())) {
+        failures.push('[step7] Terminal welcome should stay open until user clicks or presses a key');
+      }
       await page.screenshot({ path: path.join(CHECKS_DIR, 'step7-terminal.png') });
 
       // Skip works

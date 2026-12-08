@@ -171,7 +171,7 @@
             "Gathered requirements; built prototypes: websites, portfolios, chatbots, automation tools.",
             "Improved SEO via keyword targeting, meta tags, internal linking, sitemap, and page-speed work."
           ],
-          "tech": ["n8n", "webhooks", "rest-api"],
+          "tech": ["n8n", "webhooks", "rest-api", "bash"],
           "links": []
         },
         {
@@ -202,7 +202,7 @@
             "70+ asset universe, 5K+ Monte Carlo paths with Indian LTCG tax and inflation modelling.",
             "5-persona AI debate arena with Critic agent powered by Groq/LLaMA 3.3."
           ],
-          "tech": ["fastapi", "postgresql", "redis", "docker", "llms"],
+          "tech": ["python", "sql", "fastapi", "postgresql", "redis", "docker", "github-actions", "aws-gcp", "prometheus", "grafana", "llms"],
           "links": [
             { "label": "Demo", "url": "https://tangent-livid.vercel.app/" },
             { "label": "Code", "url": "https://github.com/SampurnGupta/Tangent" }
@@ -230,10 +230,90 @@
           "details": [
             "Supports text, URL, PDF, DOCX, image/OCR, and YouTube inputs with Node.js, ChromaDB, Ollama, and Groq."
           ],
-          "tech": ["node.js/express", "rag-pipelines", "llms", "embeddings"],
+          "tech": ["javascript", "node.js/express", "rag-pipelines", "llms", "embeddings"],
           "links": [
             { "label": "Demo", "url": "https://drive.google.com/file/d/1KwTjX9jo_n7EZrOCceDUMyLp50t33AFd/view?usp=sharing" },
             { "label": "Code", "url": "https://github.com/SampurnGupta/multimodal-rag-chatbot" }
+          ]
+        },
+        {
+          "title": "Vaani",
+          "subtitle": "Voice-first consultation memory for small clinics in India",
+          "date": "Nov 2026",
+          "result": "Structured clinical memory from spoken consultations",
+          "details": [],
+          "tech": ["python", "rag-pipelines", "llms"],
+          "links": [
+            { "label": "Code", "url": "https://github.com/SampurnGupta/Vaani" }
+          ]
+        },
+        {
+          "title": "AgenticAI",
+          "subtitle": "Tangent multi-agent architecture via CrewAI & Google ADK",
+          "date": "Nov 2026",
+          "result": "Live multi-agent portfolio workflow",
+          "details": [],
+          "tech": ["python", "fastapi", "llms"],
+          "links": [
+            { "label": "Demo", "url": "https://agentic-ai-rose-five.vercel.app" },
+            { "label": "Code", "url": "https://github.com/SampurnGupta/AgenticAI" }
+          ]
+        },
+        {
+          "title": "DevFlow NLP",
+          "subtitle": "Hybrid LinearSVC, DistilBERT & spaCy NER command classifier",
+          "date": "Apr 2026",
+          "result": "Spoken developer commands to structured JSON",
+          "details": [],
+          "tech": ["python", "scikit-learn", "transformers"],
+          "links": [
+            { "label": "Code", "url": "https://github.com/SampurnGupta/DevFlow_NLP_Model" }
+          ]
+        },
+        {
+          "title": "CryptoGlance",
+          "subtitle": "ML-powered cryptocurrency analytics dashboard",
+          "date": "Feb 2026",
+          "result": "Clustering, investment ranking & anomaly detection",
+          "details": [],
+          "tech": ["python", "scikit-learn"],
+          "links": [
+            { "label": "Code", "url": "https://github.com/SampurnGupta/CryptoGlance" }
+          ]
+        },
+        {
+          "title": "SmartSoil",
+          "subtitle": "Flask backend + ML realtime soil & fertilizer advisor",
+          "date": "Feb 2026",
+          "result": "Realtime soil image analysis via Flask & ML",
+          "details": [],
+          "tech": ["python", "flask", "scikit-learn", "rest-api"],
+          "links": [
+            { "label": "Code", "url": "https://github.com/SampurnGupta/SmartSoil" }
+          ]
+        },
+        {
+          "title": "ESportle & CVNT API",
+          "subtitle": "Full-stack esports hub & activity booking REST API",
+          "date": "2025 – 2026",
+          "result": "Express + MongoDB backends with live API",
+          "details": [],
+          "tech": ["javascript", "node.js/express", "mongodb", "rest-api"],
+          "links": [
+            { "label": "Live API", "url": "https://cvnt-assignmnet.vercel.app" },
+            { "label": "ESportle", "url": "https://github.com/SampurnGupta/ESportle" }
+          ]
+        },
+        {
+          "title": "FlappyBird (Console) & AlgoVisualizer",
+          "subtitle": "C++ ASCII console game & Java backtracking Sudoku visualizer",
+          "date": "2025 – 2026",
+          "result": "Systems & DSA foundations in C++ and Java",
+          "details": [],
+          "tech": ["c++", "java", "dsa", "oop"],
+          "links": [
+            { "label": "C++", "url": "https://github.com/SampurnGupta/FlappyBird" },
+            { "label": "Java", "url": "https://github.com/SampurnGupta/AlgoVisualizer" }
           ]
         }
       ]

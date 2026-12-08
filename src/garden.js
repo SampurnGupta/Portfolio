@@ -163,7 +163,19 @@
       addLeaf(svg, midX, midY, leafAngle, 0.75 + rand() * 0.25, delay + 250, shouldAnimate);
 
       if (idx % 4 === 0 || idx === anchors.length - 1) {
-        addBloom(svg, endX, endY, 4.2 + rand() * 2.2, idx % 3 === 0, delay + 450, shouldAnimate);
+        addBloom(svg, endX, endY, 4.4 + rand() * 2.2, idx % 3 === 0, delay + 450, shouldAnimate);
+      } else if (goUp && idx % 2 === 0) {
+        // Delicate curled tendril on non-blooming upward stems
+        const tendril = el('path', {
+          d: `M ${endX.toFixed(1)} ${endY.toFixed(1)} c 4 -4, 8 0, 5 4 c -2 2, -4 0, -3 -2`,
+          fill: 'none',
+          stroke: 'var(--stem)',
+          'stroke-width': '1.2',
+          'stroke-linecap': 'round',
+          class: shouldAnimate ? 'garden-leaf is-animated' : 'garden-leaf',
+        });
+        if (shouldAnimate) tendril.style.setProperty('--delay', `${delay + 400}ms`);
+        svg.appendChild(tendril);
       }
     });
 

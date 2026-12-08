@@ -1,0 +1,132 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  background: #fdf6ec;
+  color: #2a1f0e;
+}
+
+.page-shell {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.site-header {
+  margin-bottom: 2rem;
+}
+
+.garden-name {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.site-role {
+  margin: 0.25rem 0 0;
+  opacity: 0.75;
+}
+
+.intro-links, .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1rem;
+}
+
+a {
+  color: inherit;
+}
+
+.portfolio-section {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.section-heading {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 1rem;
+  opacity: 0.7;
+}
+
+.entry-item {
+  margin-bottom: 1.25rem;
+}
+
+.entry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.entry-title {
+  font-weight: 600;
+}
+
+.entry-subtitle {
+  opacity: 0.8;
+}
+
+.entry-meta {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.entry-result {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+}
+
+.entry-details {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.skill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.skill-cat {
+  font-weight: 600;
+  min-width: 110px;
+}
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.photo-card {
+  margin: 0;
+  padding: 1rem;
+  border: 1px dashed rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+}
+
+.photo-caption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}

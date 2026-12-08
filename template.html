@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-top">
+        <div class="name-wrap">
+          <h1 id="garden-name" class="garden-name">{{NAME}}</h1>
+          <p class="site-role">{{ROLE}} · {{LOCATION}}</p>
+        </div>
+        <div class="header-meta">
+          <span id="india-time" class="india-time" aria-label="Current time in India"></span>
+          <div id="season-chooser" class="season-chooser"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="intro-section" aria-label="Introduction">
+        <p class="intro-text">{{INTRO}}</p>
+        <nav class="intro-links" aria-label="Primary links">
+          {{INTRO_LINKS}}
+        </nav>
+      </section>
+
+      {{SECTIONS_HTML}}
+
+      <section id="section-skills" class="portfolio-section" aria-labelledby="heading-skills">
+        <h2 id="heading-skills" class="section-heading">Skills</h2>
+        <div class="skills-list">
+          {{SKILLS_HTML}}
+        </div>
+      </section>
+
+      <section id="section-photos" class="portfolio-section" aria-labelledby="heading-photos">
+        <h2 id="heading-photos" class="section-heading">Photos</h2>
+        <div class="photos-grid">
+          {{PHOTOS_HTML}}
+        </div>
+      </section>
+
+      <section id="section-game" class="portfolio-section" aria-labelledby="heading-game">
+        <h2 id="heading-game" class="section-heading">Take a break</h2>
+        <div id="flappy-mount" class="flappy-mount">
+          <p class="muted-note">Flappy Bird loads here.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        {{FOOTER_LINKS}}
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

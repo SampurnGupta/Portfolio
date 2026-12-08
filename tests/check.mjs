@@ -172,6 +172,33 @@ async function run() {
 
       await context.close();
     }
+
+    if (STEP >= 1) {
+      const noJsContext = await browser.newContext({
+        viewport: { width: 1440, height: 900 },
+        javaScriptEnabled: false,
+      });
+      const page = await noJsContext.newPage();
+      await page.goto(srv.url, { waitUntil: 'load' });
+      const bodyText = await page.textContent('body');
+      const expectedEntries = [
+        'Sampurn Gupta',
+        'sew.ai',
+        'Technical Operations Lead',
+        'Application Developer Intern',
+        'Tangent',
+        'DevPrompt',
+        'MultiModal RAG Chatbot',
+        'Eightfold AI Hackathon',
+        'B.Tech Computer Science & Engineering',
+      ];
+      for (const entry of expectedEntries) {
+        if (!bodyText?.includes(entry)) {
+          failures.push(`[no-js] Missing expected entry: ${entry}`);
+        }
+      }
+      await noJsContext.close();
+    }
   } finally {
     await browser.close();
     await srv.close();

@@ -4,170 +4,291 @@
     "role": "Software Engineer",
     "domain": "sampurngupta.dev",
     "location": "Gurugram / Lucknow, India",
-    "status": "Available for Software Engineering Roles",
+    "intro": "I build backend systems, ML/LLM pipelines, and automation tools. My work spans distributed systems (a DHT routing library at IIT Kanpur), RAG chatbots with streaming, portfolio optimization with multi-agent debate, and LLM benchmarking research.",
     "social": {
       "github": "https://github.com/SampurnGupta",
-      "linkedin": "https://linkedin.com/in/sampurngupta",
-      "leetcode": "https://leetcode.com/sampurngupta",
-      "codechef": "https://codechef.com/users/sampurngupta",
+      "linkedin": "https://www.linkedin.com/in/sampurngupta/",
+      "leetcode": "https://leetcode.com/u/DivyaSam/",
+      "codechef": "https://codechef.com/users/vivas_tale_53",
       "emailUser": "sampurngupta.work",
       "emailDomain": "gmail.com"
     }
   },
-  "about": {
-    "text": "I build backend systems, ML/LLM pipelines, and automation tools. My work spans distributed systems (a DHT routing library at IIT Kanpur), RAG chatbots with streaming, portfolio optimization with multi-agent debate, and LLM benchmarking research. Looking for a software engineering role at a startup where shipping fast and learning faster is the default."
+  "resumeUrl": "TODO",
+  "terminal": {
+    "lines": [
+      {
+        "cmd": "$ whoami",
+        "out": "Sampurn Gupta, final-year CS student"
+      },
+      {
+        "cmd": "$ cat now.txt",
+        "out": "Interning at sew.ai. Building LLM systems that check their own claims."
+      },
+      {
+        "cmd": "$ ./enter",
+        "out": "Come on in. Mind the butterflies."
+      }
+    ]
   },
-  "experience": [
+  "seasons": {
+    "defaultByMonth": {
+      "0": "winter",
+      "1": "winter",
+      "2": "spring",
+      "3": "summer",
+      "4": "summer",
+      "5": "summer",
+      "6": "monsoon",
+      "7": "monsoon",
+      "8": "monsoon",
+      "9": "autumn",
+      "10": "autumn",
+      "11": "winter"
+    },
+    "order": ["winter", "spring", "summer", "monsoon", "autumn"],
+    "items": {
+      "winter": {
+        "label": "Winter",
+        "months": "Dec – Feb",
+        "weather": "snow"
+      },
+      "spring": {
+        "label": "Spring",
+        "months": "Mar",
+        "weather": "petals"
+      },
+      "summer": {
+        "label": "Summer",
+        "months": "Apr – Jun",
+        "weather": "motes"
+      },
+      "monsoon": {
+        "label": "Monsoon",
+        "months": "Jul – Sep",
+        "weather": "rain"
+      },
+      "autumn": {
+        "label": "Autumn",
+        "months": "Oct – Nov",
+        "weather": "leaves"
+      }
+    }
+  },
+  "sections": [
     {
-      "emoji": "🏢",
-      "role": "Technical Operations Lead",
-      "organization": "Institute of Innovation & Entrepreneurship (IIE), BML Munjal University",
-      "period": "Sep 2025 – Aug 2026",
-      "metric": "Sep 2025 – Aug 2026",
-      "bullets": [
-        "Automated event-driven content publishing workflows in n8n, cutting turnaround time ~30%.",
-        "Gathered requirements; built prototypes: websites, portfolios, chatbots, automation tools.",
-        "Improved SEO via keyword targeting, meta tags, internal linking, sitemap, and page-speed work."
+      "id": "experience",
+      "heading": "Experience",
+      "items": [
+        {
+          "title": "sew.ai",
+          "subtitle": "Software Engineer Intern",
+          "date": "TODO: dates",
+          "result": "TODO: two shareable lines",
+          "details": [
+            "TODO: dates and two shareable lines"
+          ],
+          "tech": [],
+          "links": []
+        },
+        {
+          "title": "Technical Operations Lead",
+          "subtitle": "Institute of Innovation & Entrepreneurship (IIE), BML Munjal University",
+          "date": "Sep 2025 – Aug 2026",
+          "result": "~30% faster publishing turnaround",
+          "details": [
+            "Automated event-driven content publishing workflows in n8n, cutting turnaround time ~30%.",
+            "Gathered requirements; built prototypes: websites, portfolios, chatbots, automation tools.",
+            "Improved SEO via keyword targeting, meta tags, internal linking, sitemap, and page-speed work."
+          ],
+          "tech": ["n8n", "webhooks", "rest-api"],
+          "links": []
+        },
+        {
+          "title": "Application Developer Intern",
+          "subtitle": "YRRNA Systems Lab, IIT Kanpur",
+          "date": "May – Jul 2025",
+          "result": "~25% lower average network latency",
+          "details": [
+            "Built low-latency routing libraries for a scalable hybrid Chord-Tapestry DHT P2P network.",
+            "Cut average network latency ~25% through iterative optimization and edge-case testing.",
+            "Designed modular Dart components for routing abstraction and diagnostics, adopted by internal teams."
+          ],
+          "tech": ["distributed-systems"],
+          "links": []
+        }
       ]
     },
     {
-      "emoji": "🔬",
-      "role": "Application Developer Intern",
-      "organization": "YRRNA Systems Lab, IIT Kanpur",
-      "period": "May 2025 – Jul 2025",
-      "metric": "May 2025 – Jul 2025",
-      "bullets": [
-        "Built low-latency routing libraries for a scalable hybrid Chord-Tapestry DHT P2P network.",
-        "Cut average network latency ~25% through iterative optimization and edge-case testing.",
-        "Designed modular Dart components for routing abstraction and diagnostics, adopted by internal teams."
+      "id": "projects",
+      "heading": "Projects",
+      "items": [
+        {
+          "title": "Tangent",
+          "subtitle": "Multi-asset portfolio optimizer & multi-agent decision engine",
+          "date": "Oct 2026",
+          "result": "10 Dockerized FastAPI microservices over a 70+ asset engine",
+          "details": [
+            "70+ asset universe, 5K+ Monte Carlo paths with Indian LTCG tax and inflation modelling.",
+            "5-persona AI debate arena with Critic agent powered by Groq/LLaMA 3.3."
+          ],
+          "tech": ["fastapi", "postgresql", "redis", "docker", "llms"],
+          "links": [
+            { "label": "Demo", "url": "https://tangent-livid.vercel.app/" },
+            { "label": "Code", "url": "https://github.com/SampurnGupta/Tangent" }
+          ]
+        },
+        {
+          "title": "DevPrompt",
+          "subtitle": "Structured-prompting benchmarking research for LLMs",
+          "date": "May 2026",
+          "result": "~15.3% better Tool F1 (p=0.0016)",
+          "details": [
+            "6-phase evaluation pipeline across 432 API calls measuring structured JSON prompting vs. free-form."
+          ],
+          "tech": ["python", "llms"],
+          "links": [
+            { "label": "Paper", "url": "https://1drv.ms/b/c/53909cc74b48d2b2/IQB1hYebXJnoT5LrYM7paeNTAV-2yVolAR7jsui2hBOk_74?e=hseu6G" },
+            { "label": "Code", "url": "https://github.com/SampurnGupta/DevPrompt" }
+          ]
+        },
+        {
+          "title": "MultiModal RAG Chatbot",
+          "subtitle": "Retrieval-augmented generation over 6 input types",
+          "date": "Mar 2026",
+          "result": "6 input types with cited, streamed answers",
+          "details": [
+            "Supports text, URL, PDF, DOCX, image/OCR, and YouTube inputs with Node.js, ChromaDB, Ollama, and Groq."
+          ],
+          "tech": ["node.js/express", "rag-pipelines", "llms", "embeddings"],
+          "links": [
+            { "label": "Demo", "url": "https://drive.google.com/file/d/1KwTjX9jo_n7EZrOCceDUMyLp50t33AFd/view?usp=sharing" },
+            { "label": "Code", "url": "https://github.com/SampurnGupta/multimodal-rag-chatbot" }
+          ]
+        }
       ]
-    }
-  ],
-  "projects": [
-    {
-      "emoji": "⚡",
-      "name": "Tangent",
-      "slug": "tangent",
-      "desc": "Multi-asset portfolio optimizer + multi-agent decision engine. FastAPI, Next.js, PostgreSQL, Redis, Docker, Groq/LLaMA 3.3. 70+ asset universe, 5K+ Monte Carlo paths with Indian LTCG tax/inflation, 5-persona AI debate arena with Critic agent.",
-      "tech": ["FastAPI", "Next.js", "PostgreSQL", "Redis", "Docker", "LLaMA 3.3"],
-      "demoUrl": "[DEMO_URL]",
-      "githubUrl": "https://github.com/SampurnGupta/Tangent"
     },
     {
-      "emoji": "📊",
-      "name": "DevPrompt",
-      "slug": "devprompt",
-      "desc": "Structured-prompting benchmarking research for LLMs. 6-phase pipeline, 432 API calls; structured JSON improved Tool F1 ~15.3% (p=0.0016).",
-      "tech": ["Python", "Prompt Engineering", "Evaluation", "Statistical Analysis"],
-      "paperUrl": "[PAPER_URL]",
-      "githubUrl": "https://github.com/SampurnGupta/DevPrompt"
+      "id": "recognition",
+      "heading": "Recognition & Responsibilities",
+      "items": [
+        {
+          "title": "Eightfold AI Hackathon",
+          "subtitle": "IIT Kanpur · 2nd Runner-Up",
+          "date": "2025",
+          "result": "Top 3 of 200+ teams (IITs & NITs)",
+          "details": [],
+          "tech": [],
+          "links": []
+        },
+        {
+          "title": "Promptwars x Outliers Hackathon",
+          "subtitle": "2nd place",
+          "date": "",
+          "result": "",
+          "details": [],
+          "tech": [],
+          "links": []
+        },
+        {
+          "title": "Smart India Hackathon 2023",
+          "subtitle": "National Finalist",
+          "date": "2023",
+          "result": "Top 0.5% of 50,000+ submissions",
+          "details": [],
+          "tech": [],
+          "links": []
+        },
+        {
+          "title": "Student Academic Representative",
+          "subtitle": "BML Munjal University",
+          "date": "2024–25",
+          "result": "",
+          "details": [],
+          "tech": [],
+          "links": []
+        },
+        {
+          "title": "Head of Sponsorship",
+          "subtitle": "Propel PitchFest 2025 (ACIC-BMU)",
+          "date": "2025",
+          "result": "",
+          "details": [],
+          "tech": [],
+          "links": []
+        },
+        {
+          "title": "Lead, Melange",
+          "subtitle": "BMU's flagship cultural fest",
+          "date": "2024",
+          "result": "",
+          "details": [],
+          "tech": [],
+          "links": []
+        }
+      ]
     },
     {
-      "emoji": "🤖",
-      "name": "MultiModal RAG Chatbot",
-      "slug": "multimodal-rag",
-      "desc": "RAG over 6 input types (text, URL, PDF, DOCX, image/OCR, YouTube). Node.js, ChromaDB, Ollama, Groq, SSE streaming — same technique this site uses.",
-      "tech": ["Node.js", "ChromaDB", "Ollama", "Groq", "SSE Streaming"],
-      "demoUrl": "[DEMO_URL]",
-      "githubUrl": "https://github.com/SampurnGupta/MultiModal-RAG"
-    }
-  ],
-  "education": [
-    {
-      "emoji": "🎓",
-      "degree": "B.Tech CSE",
-      "institution": "BML Munjal University, Gurugram",
-      "period": "2023–2027",
-      "metric": "CGPA 8.58/10",
-      "details": "Final-year B.Tech CSE student"
-    },
-    {
-      "emoji": "📚",
-      "degree": "ISC (12th) 94% · ICSE (10th) 92.2%",
-      "institution": "Lucknow",
-      "period": "2021 · 2023",
-      "metric": "94% · 92.2%",
-      "details": "High school & secondary education"
-    }
-  ],
-  "achievements": [
-    {
-      "emoji": "🥉",
-      "title": "2nd Runner-Up",
-      "desc": "Eightfold AI Hackathon, IIT Kanpur 2025 — top 3 of 200+ teams (IITs & NITs)",
-      "metric": "2025"
-    },
-    {
-      "emoji": "🇮🇳",
-      "title": "National Finalist",
-      "desc": "Smart India Hackathon 2023 — top 0.5% of 50,000+ submissions",
-      "metric": "2023"
-    },
-    {
-      "emoji": "🎓",
-      "title": "Student Academic Representative",
-      "desc": "BML Munjal University",
-      "metric": "2024–25"
-    },
-    {
-      "emoji": "💼",
-      "title": "Head of Sponsorship",
-      "desc": "Propel PitchFest 2025 (ACIC-BMU)",
-      "metric": "2025"
-    },
-    {
-      "emoji": "🎉",
-      "title": "Lead, Melange",
-      "desc": "BMU's flagship cultural fest",
-      "metric": "2024"
+      "id": "education",
+      "heading": "Education",
+      "items": [
+        {
+          "title": "B.Tech Computer Science & Engineering",
+          "subtitle": "BML Munjal University, Gurugram",
+          "date": "2023–2027",
+          "result": "CGPA 8.58/10",
+          "details": [],
+          "tech": ["dsa", "oop", "dbms", "os", "distributed-systems"],
+          "links": []
+        }
+      ]
     }
   ],
   "skills": [
     {
-      "category": "languages/",
+      "category": "Languages",
       "items": ["c++", "java", "python", "javascript", "sql"]
     },
     {
-      "category": "backend/",
+      "category": "Backend",
       "items": ["fastapi", "flask", "node.js/express"]
     },
     {
-      "category": "ml-ai/",
+      "category": "ML & AI",
       "items": ["scikit-learn", "rag-pipelines", "llms", "embeddings", "transformers"]
     },
     {
-      "category": "automation/",
+      "category": "Automation",
       "items": ["n8n", "webhooks", "rest-api", "bash"]
     },
     {
-      "category": "data/",
+      "category": "Data",
       "items": ["mongodb", "postgresql", "redis"]
     },
     {
-      "category": "devops/",
+      "category": "DevOps",
       "items": ["docker", "github-actions", "aws-gcp", "prometheus", "grafana"]
     },
     {
-      "category": "fundamentals/",
+      "category": "Fundamentals",
       "items": ["dsa", "oop", "dbms", "os", "distributed-systems"]
     }
   ],
   "photos": [
     {
-      "path": "/images/photo1.jpg",
-      "caption": "distributed dht routing lab sessions @ iit kanpur"
+      "src": "",
+      "alt": "Placeholder photo 1",
+      "caption": "TODO: photo 1 caption"
     },
     {
-      "path": "/images/photo2.jpg",
-      "caption": "eightfold ai hackathon podium finish"
+      "src": "",
+      "alt": "Placeholder photo 2",
+      "caption": "TODO: photo 2 caption"
     },
     {
-      "path": "/images/photo3.jpg",
-      "caption": "late-night pipeline debugging fuelled by coffee"
+      "src": "",
+      "alt": "Placeholder photo 3",
+      "caption": "TODO: photo 3 caption"
     }
-  ],
-  "footer": {
-    "load": "coffee",
-    "commandHint": "press `>` or click terminal icon bottom-right for interactive shell"
-  }
+  ]
 }

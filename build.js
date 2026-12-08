@@ -1,0 +1,262 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = __dirname;
+const CONTENT_PATH = path.join(ROOT, 'content.json');
+const TEMPLATE_PATH = path.join(ROOT, 'template.html');
+const SRC_DIR = path.join(ROOT, 'src');
+const PUBLIC_DIR = path.join(ROOT, 'public');
+const DIST_DIR = path.join(ROOT, 'dist');
+
+function escapeHtml(str) {
+  if (typeof str !== 'string') return '';
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function validateContent(data) {
+  const required = ['meta', 'resumeUrl', 'terminal', 'seasons', 'sections', 'skills', 'photos'];
+  for (const key of required) {
+    if (!(key in data)) {
+      throw new Error(`content.json is missing required top-level key: "${key}"`);
+    }
+  }
+  if (!data.meta?.name || !data.meta?.role || !data.meta?.intro) {
+    throw new Error('content.json meta must include name, role, and intro');
+  }
+  if (!Array.isArray(data.terminal?.lines) || data.terminal.lines.length === 0) {
+    throw new Error('content.json terminal.lines must be a non-empty array');
+  }
+  if (!Array.isArray(data.seasons?.order) || data.seasons.order.length !== 5) {
+    throw new Error('content.json seasons.order must contain 5 seasons');
+  }
+  if (!Array.isArray(data.sections) || data.sections.length === 0) {
+    throw new Error('content.json sections must be a non-empty array');
+  }
+  for (const sec of data.sections) {
+    if (!sec.heading || !Array.isArray(sec.items)) {
+      throw new Error('Each section in content.json must have heading and items[]');
+    }
+    for (const item of sec.items) {
+      if (!item.title) {
+        throw new Error(`Item in section "${sec.heading}" is missing title`);
+      }
+    }
+  }
+  if (!Array.isArray(data.skills)) {
+    throw new Error('content.json skills must be an array');
+  }
+  if (!Array.isArray(data.photos)) {
+    throw new Error('content.json photos must be an array');
+  }
+}
+
+function renderIntroLinks(content) {
+  const social = content.meta?.social || {};
+  const links = [];
+  if (social.github) {
+    links.push(`<a href="${escapeHtml(social.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>`);
+  }
+  if (social.linkedin) {
+    links.push(`<a href="${escapeHtml(social.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>`);
+  }
+  if (content.resumeUrl && content.resumeUrl !== 'TODO') {
+    links.push(`<a href="${escapeHtml(content.resumeUrl)}" target="_blank" rel="noopener noreferrer">Résumé</a>`);
+  }
+  if (social.emailUser && social.emailDomain) {
+    links.push(
+      `<button type="button" class="link-btn" id="email-btn" data-u="${escapeHtml(social.emailUser)}" data-d="${escapeHtml(social.emailDomain)}">Email</button>`
+    );
+  }
+  return links.join('\n          ');
+}
+
+function renderSections(sections) {
+  return sections
+    .map((sec) => {
+      const secId = escapeHtml(sec.id || sec.heading.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+      const itemsHtml = sec.items
+        .map((item, idx) => {
+          const hasDetails = Array.isArray(item.details) && item.details.length > 0;
+          const hasTech = Array.isArray(item.tech) && item.tech.length > 0;
+          const hasLinks = Array.isArray(item.links) && item.links.length > 0;
+
+          const subtitleHtml = item.subtitle
+            ? `<span class="entry-subtitle">${escapeHtml(item.subtitle)}</span>`
+            : '';
+          const metaParts = [];
+          if (item.date) metaParts.push(escapeHtml(item.date));
+          const metaHtml = metaParts.length
+            ? `<span class="entry-meta">${metaParts.join(' · ')}</span>`
+            : '';
+
+          const resultHtml = item.result
+            ? `<p class="entry-result">${escapeHtml(item.result)}</p>`
+            : '';
+
+          const detailsHtml = hasDetails
+            ? `<ul class="entry-details">${item.details
+                .map((d) => `<li>${escapeHtml(d)}</li>`)
+                .join('')}</ul>`
+            : '';
+
+          const techHtml = hasTech
+            ? `<div class="entry-tech">${item.tech
+                .map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`)
+                .join(' ')}</div>`
+            : '';
+
+          const linksHtml = hasLinks
+            ? `<div class="entry-links">${item.links
+                .map(
+                  (l) =>
+                    `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`
+                )
+                .join('')}</div>`
+            : '';
+
+          const techAttr = hasTech ? ` data-tech="${escapeHtml(item.tech.join(','))}"` : '';
+
+          return `
+        <article class="entry-item" id="entry-${secId}-${idx}"${techAttr}>
+          <div class="entry-row">
+            <div class="entry-main">
+              <span class="entry-title">${escapeHtml(item.title)}</span>
+              ${subtitleHtml ? ` · ${subtitleHtml}` : ''}
+            </div>
+            ${metaHtml}
+          </div>
+          ${resultHtml}
+          ${detailsHtml}
+          ${techHtml}
+          ${linksHtml}
+        </article>`;
+        })
+        .join('\n');
+
+      return `
+      <section id="section-${secId}" class="portfolio-section" aria-labelledby="heading-${secId}">
+        <h2 id="heading-${secId}" class="section-heading">${escapeHtml(sec.heading)}</h2>
+        ${itemsHtml}
+      </section>`;
+    })
+    .join('\n');
+}
+
+function renderSkills(skills) {
+  return skills
+    .map((group) => {
+      const itemsHtml = (group.items || [])
+        .map((skill) => `<span class="skill-chip">${escapeHtml(skill)}</span>`)
+        .join(' ');
+      return `
+        <div class="skill-row">
+          <span class="skill-cat">${escapeHtml(group.category)}</span>
+          <span class="skill-items">${itemsHtml}</span>
+        </div>`;
+    })
+    .join('\n');
+}
+
+function renderPhotos(photos) {
+  return photos
+    .map((p) => {
+      const mediaHtml = p.src
+        ? `<img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.alt || '')}" loading="lazy">`
+        : `<div class="photo-placeholder" aria-label="${escapeHtml(p.alt || 'Photo placeholder')}">Photo placeholder</div>`;
+      const captionHtml = p.caption
+        ? `<figcaption class="photo-caption">${escapeHtml(p.caption)}</figcaption>`
+        : '';
+      return `
+        <figure class="photo-card">
+          ${mediaHtml}
+          ${captionHtml}
+        </figure>`;
+    })
+    .join('\n');
+}
+
+function renderFooterLinks(content) {
+  const social = content.meta?.social || {};
+  const links = [];
+  if (social.leetcode) {
+    links.push(`<a href="${escapeHtml(social.leetcode)}" target="_blank" rel="noopener noreferrer">LeetCode</a>`);
+  }
+  if (social.codechef) {
+    links.push(`<a href="${escapeHtml(social.codechef)}" target="_blank" rel="noopener noreferrer">CodeChef</a>`);
+  }
+  if (social.github) {
+    links.push(
+      `<a href="${escapeHtml(social.github)}/Portfolio" target="_blank" rel="noopener noreferrer">Source</a>`
+    );
+  }
+  return links.join('\n        ');
+}
+
+function copyDirRecursive(src, dest) {
+  if (!fs.existsSync(src)) return;
+  fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const srcPath = path.join(src, entry.name);
+    const destPath = path.join(dest, entry.name);
+    if (entry.isDirectory()) {
+      copyDirRecursive(srcPath, destPath);
+    } else {
+      fs.copyFileSync(srcPath, destPath);
+    }
+  }
+}
+
+function build() {
+  let content;
+  try {
+    const raw = fs.readFileSync(CONTENT_PATH, 'utf8');
+    content = JSON.parse(raw);
+    validateContent(content);
+  } catch (err) {
+    console.error(`Build failed: ${err.message}`);
+    process.exit(1);
+  }
+
+  const template = fs.readFileSync(TEMPLATE_PATH, 'utf8');
+
+  const html = template
+    .replaceAll('{{TITLE}}', escapeHtml(`${content.meta.name} · ${content.meta.role}`))
+    .replaceAll('{{DESCRIPTION}}', escapeHtml(content.meta.intro))
+    .replaceAll('{{NAME}}', escapeHtml(content.meta.name))
+    .replaceAll('{{ROLE}}', escapeHtml(content.meta.role))
+    .replaceAll('{{LOCATION}}', escapeHtml(content.meta.location || ''))
+    .replaceAll('{{INTRO}}', escapeHtml(content.meta.intro))
+    .replace('{{INTRO_LINKS}}', renderIntroLinks(content))
+    .replace('{{SECTIONS_HTML}}', renderSections(content.sections))
+    .replace('{{SKILLS_HTML}}', renderSkills(content.skills))
+    .replace('{{PHOTOS_HTML}}', renderPhotos(content.photos))
+    .replace('{{FOOTER_LINKS}}', renderFooterLinks(content));
+
+  fs.rmSync(DIST_DIR, { recursive: true, force: true });
+  fs.mkdirSync(DIST_DIR, { recursive: true });
+
+  fs.writeFileSync(path.join(DIST_DIR, 'index.html'), html, 'utf8');
+
+  // Copy src/ static files
+  copyDirRecursive(SRC_DIR, DIST_DIR);
+
+  // Copy public/ static assets (favicon, og-image, robots, sitemap, etc.)
+  copyDirRecursive(PUBLIC_DIR, DIST_DIR);
+
+  // Copy root 404.html if present
+  const root404 = path.join(ROOT, '404.html');
+  if (fs.existsSync(root404)) {
+    fs.copyFileSync(root404, path.join(DIST_DIR, '404.html'));
+  }
+
+  console.log('Build succeeded: dist/ generated.');
+}
+
+build();

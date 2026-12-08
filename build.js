@@ -331,6 +331,22 @@ function build() {
     fs.copyFileSync(root404, path.join(DIST_DIR, '404.html'));
   }
 
+  // Copy ESM vendor files for falling-leaves and @nicolhetti/falling-snowflakes
+  const vendorPackages = [
+    { pkg: 'falling-leaves', out: 'falling-leaves' },
+    { pkg: '@nicolhetti/falling-snowflakes', out: 'falling-snowflakes' },
+  ];
+  for (const { pkg, out } of vendorPackages) {
+    const srcDist = path.join(ROOT, 'node_modules', pkg, 'dist');
+    const destVendor = path.join(DIST_DIR, 'vendor', out);
+    fs.mkdirSync(destVendor, { recursive: true });
+    for (const file of fs.readdirSync(srcDist)) {
+      if (file.endsWith('.js') && (file === 'index.js' || file.startsWith('chunk-'))) {
+        fs.copyFileSync(path.join(srcDist, file), path.join(destVendor, file));
+      }
+    }
+  }
+
   console.log('Build succeeded: dist/ generated.');
 }
 

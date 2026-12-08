@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CHECKS_DIR = path.join(ROOT, '.checks');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 4 : 0));
+const STEP = Number(process.env.CHECK_STEP ?? (fs.existsSync(DIST_DIR) ? 5 : 0));
 const VIEWPORTS = [
   { name: '320', width: 320, height: 800 },
   { name: '360', width: 360, height: 800 },
@@ -317,6 +317,48 @@ async function run() {
       }
 
       await ctx.close();
+    }
+
+    if (STEP >= 5) {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const page = await ctx.newPage();
+      await page.goto(`${srv.url}/?season=winter`, { waitUntil: 'networkidle' });
+
+      const seasons = ['winter', 'spring', 'summer', 'monsoon', 'autumn'];
+      for (const s of seasons) {
+        await page.click(`.season-btn[data-season="${s}"]`);
+        await page.waitForTimeout(200);
+        const canvasCount = await page.locator('body > canvas').count();
+        if (canvasCount !== 1) {
+          failures.push(`[step5] Expected exactly 1 weather canvas for ${s}, got ${canvasCount}`);
+        }
+      }
+
+      // Off button removes weather canvas
+      await page.click('#weather-toggle');
+      await page.waitForTimeout(100);
+      if ((await page.locator('body > canvas').count()) !== 0) {
+        failures.push('[step5] Weather toggle off should remove weather canvas');
+      }
+      await page.click('#weather-toggle');
+      await page.waitForTimeout(100);
+      if ((await page.locator('body > canvas').count()) !== 1) {
+        failures.push('[step5] Weather toggle on should restore weather canvas');
+      }
+      await ctx.close();
+
+      // Reduced motion: 0 weather canvases
+      const rmCtx = await browser.newContext({
+        viewport: { width: 1440, height: 900 },
+        reducedMotion: 'reduce',
+      });
+      const rmPage = await rmCtx.newPage();
+      await rmPage.goto(`${srv.url}/?season=autumn`, { waitUntil: 'networkidle' });
+      await rmPage.waitForTimeout(200);
+      if ((await rmPage.locator('body > canvas').count()) !== 0) {
+        failures.push('[step5] Reduced motion should render 0 weather canvases');
+      }
+      await rmCtx.close();
     }
   } finally {
     await browser.close();

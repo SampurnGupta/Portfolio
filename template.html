@@ -36,7 +36,10 @@
           <p class="site-role">{{ROLE}} · {{LOCATION}}</p>
         </div>
         <div class="header-meta">
-          <span id="india-time" class="india-time" aria-label="Current time in India"></span>
+          <div class="header-controls-top">
+            <span id="india-time" class="india-time" aria-label="Current time in India"></span>
+            <button type="button" id="weather-toggle" class="weather-toggle" aria-pressed="true">Weather: on</button>
+          </div>
           <div id="season-chooser" class="season-chooser" role="radiogroup" aria-label="Season">
             {{SEASON_CHOOSER}}
           </div>
@@ -84,6 +87,7 @@
     </footer>
   </div>
   <script src="/theme.js" defer></script>
+  <script type="module" src="/weather.js"></script>
   <script src="/details.js" defer></script>
 </body>
 </html>

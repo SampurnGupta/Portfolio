@@ -17,5 +17,9 @@
   "license": "MIT",
   "devDependencies": {
     "playwright": "^1.59.1"
+  },
+  "dependencies": {
+    "@nicolhetti/falling-snowflakes": "0.1.0",
+    "falling-leaves": "0.1.0"
   }
 }

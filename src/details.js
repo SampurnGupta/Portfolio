@@ -42,7 +42,8 @@
     });
 
     const item = btn.closest('.entry-item');
-    const inHoverSection = item && item.closest('#section-experience, #section-projects, #section-education');
+    const inHoverSection =
+      item && item.closest('#section-experience, #section-projects, #section-recognition, #section-education');
     if (inHoverSection) {
       item.addEventListener('mouseenter', () => {
         btn.setAttribute('aria-expanded', 'true');
@@ -71,7 +72,8 @@
       return list.includes(skill);
     });
 
-    if (matched.length === 0) {
+    const note = activeBtn?.getAttribute('data-note') || '';
+    if (matched.length === 0 && !note) {
       matchesBox.hidden = true;
       matchesBox.textContent = '';
       return;
@@ -104,6 +106,10 @@
         matchesBox.appendChild(document.createTextNode(' · '));
       }
     });
+    if (note) {
+      if (matched.length > 0) matchesBox.appendChild(document.createTextNode(' · '));
+      matchesBox.appendChild(document.createTextNode(note));
+    }
     matchesBox.hidden = false;
   }
 
@@ -172,5 +178,76 @@
     } else {
       loadFlappy();
     }
+  }
+  // 6. Text streaming reveal across all page content
+  function startTextStream() {
+    if (reducedMotion) return;
+    const blocks = Array.from(
+      document.querySelectorAll(
+        '.intro-text, .intro-links, .section-heading, .entry-item, .skill-row, .photos-grid, .flappy-mount, .footer-links'
+      )
+    );
+    if (blocks.length === 0) return;
+
+    const introEl = document.querySelector('.intro-text');
+    const fullIntro = introEl ? introEl.textContent : '';
+    if (introEl && fullIntro) {
+      introEl.textContent = '';
+    }
+
+    blocks.forEach((el) => el.classList.add('stream-pending'));
+
+    let delay = 0;
+    const timers = [];
+    let finished = false;
+
+    function finishAll() {
+      if (finished) return;
+      finished = true;
+      timers.forEach(clearTimeout);
+      if (introEl && fullIntro) introEl.textContent = fullIntro;
+      blocks.forEach((el) => {
+        el.classList.remove('stream-pending');
+        el.classList.add('stream-visible');
+      });
+    }
+
+    // Stream intro text character-by-character quickly (~600ms), then cascade rows
+    if (introEl && fullIntro) {
+      introEl.classList.remove('stream-pending');
+      introEl.classList.add('stream-visible');
+      const chunk = Math.max(2, Math.ceil(fullIntro.length / 28));
+      for (let i = chunk; i <= fullIntro.length + chunk; i += chunk) {
+        const end = Math.min(fullIntro.length, i);
+        timers.push(
+          setTimeout(() => {
+            if (!finished) introEl.textContent = fullIntro.slice(0, end);
+          }, delay)
+        );
+        delay += 22;
+      }
+    }
+
+    blocks.forEach((el) => {
+      if (el === introEl) return;
+      timers.push(
+        setTimeout(() => {
+          if (!finished) {
+            el.classList.remove('stream-pending');
+            el.classList.add('stream-visible');
+          }
+        }, delay)
+      );
+      delay += el.classList.contains('section-heading') ? 75 : 42;
+    });
+
+    window.addEventListener('pointerdown', finishAll, { once: true });
+    window.addEventListener('keydown', finishAll, { once: true });
+  }
+
+  if (document.getElementById('terminal-welcome')) {
+    window.addEventListener('welcomeclosed', startTextStream, { once: true });
+  } else {
+    startTextStream();
   }
 })();

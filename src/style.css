@@ -328,6 +328,18 @@ body {
 
 .intro-text {
   margin: 0;
+  white-space: pre-line;
+}
+
+.stream-pending {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.stream-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
 .intro-links, .footer-links {
@@ -365,8 +377,8 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
 }
 
 .portfolio-section {
-  margin-top: 2.35rem;
-  padding-top: 1.35rem;
+  margin-top: 2rem;
+  padding-top: 1.15rem;
   border-top: 1px solid var(--border);
 }
 
@@ -374,25 +386,30 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
   font-family: var(--font-serif);
   font-weight: 500;
   font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.45rem;
   color: var(--text);
 }
 
 .entry-item {
-  margin-bottom: 0.3rem;
-  padding: 0.15rem 0.55rem;
+  margin-bottom: 0.1rem;
+  padding: 0.05rem 0.55rem;
   margin-left: -0.55rem;
   margin-right: -0.55rem;
   border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.entry-item:hover {
+  background-color: var(--hover-bg);
 }
 
 .entry-toggle {
   width: 100%;
-  min-height: 44px;
+  min-height: 40px;
   text-align: left;
   background: transparent;
   border: 0;
-  padding: 0.35rem 0;
+  padding: 0.2rem 0;
   color: inherit;
   font: inherit;
   cursor: pointer;
@@ -406,8 +423,8 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
   align-items: baseline;
   gap: 0.5rem 1.25rem;
   flex-wrap: wrap;
-  min-height: 44px;
-  padding: 0.35rem 0;
+  min-height: 40px;
+  padding: 0.2rem 0;
 }
 
 .entry-toggle .entry-row {
@@ -568,13 +585,19 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
 
 .photos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+@media (max-width: 560px) {
+  .photos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .photo-card {
   margin: 0;
-  padding: 0.75rem;
+  padding: 0.45rem;
   border: 1px dashed var(--border);
   border-radius: 8px;
 }
@@ -582,13 +605,13 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
 .photo-img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 6px;
 }
 
 .photo-placeholder {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
   background: var(--surface);

@@ -4,7 +4,7 @@
     "role": "Software Engineer",
     "domain": "sampurn.tech",
     "location": "Gurugram / Noida / Lucknow, India",
-    "intro": "I'm Curious. I build. I Learn. Things that intrigue me: Prolly backend systems, Scalable LLM pipelines, and automation tools.",
+    "intro": "I'm Curious. I build. I Learn.\nThings that intrigue me: Prolly backend systems, Scalable LLM pipelines, and automation tools.",
     "social": {
       "github": "https://github.com/SampurnGupta",
       "linkedin": "https://www.linkedin.com/in/sampurngupta/",
@@ -23,7 +23,7 @@
       },
       {
         "cmd": "$ cat now.txt",
-        "out": "Interning at SEW.ai. Building LLM-powered systems and quantitative finance tools, experience in microservices, Scalable RAG pipelines, and distributed systems."
+        "out": "Interning at SEW.ai. Building LLM-powered systems and quantitative finance tools, experienced in microservices, Scalable LLM pipelines, and distributed systems."
       },
       {
         "cmd": "$ ./enter",
@@ -169,7 +169,7 @@
         },
         {
           "title": "Technical Operations Lead",
-          "subtitle": "Institute of Innovation & Entrepreneurship (IIE), BML Munjal University",
+          "subtitle": "Institute of Innovation & Entrepreneurship (IIE)",
           "date": "Sep 2025 – Aug 2026",
           "result": "~30% faster publishing turnaround",
           "details": [
@@ -243,7 +243,7 @@
           "title": "DevPrompt",
           "subtitle": "Structured-prompting benchmarking research for LLMs",
           "date": "May 2026",
-          "result": "~15.3% better Tool F1 (p=0.0016)",
+          "result": "V2: Still in Progress",
           "details": [
             "6-phase evaluation pipeline across 432 API calls measuring structured JSON prompting vs. free-form."
           ],
@@ -253,12 +253,34 @@
           ],
           "links": [
             {
-              "label": "Paper",
+              "label": "Paper V1",
               "url": "https://1drv.ms/b/c/53909cc74b48d2b2/IQB1hYebXJnoT5LrYM7paeNTAV-2yVolAR7jsui2hBOk_74?e=hseu6G"
             },
             {
               "label": "Code",
               "url": "https://github.com/SampurnGupta/DevPrompt"
+            }
+          ]
+        },
+                {
+          "title": "Vaani",
+          "subtitle": "Voice-first consultation memory for small clinics in India",
+          "date": "Nov 2026",
+          "result": "Structured clinical memory from spoken consultations",
+          "details": [],
+          "tech": [
+            "python",
+            "rag-pipelines",
+            "llms"
+          ],
+          "links": [
+            {
+              "label": "Demo (prototype · API keys paused)",
+              "url": "https://vaani-7fs9.onrender.com/"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/SampurnGupta/Vaani"
             }
           ]
         },
@@ -279,36 +301,14 @@
           ],
           "links": [
             {
-              "label": "Demo",
-              "url": "https://drive.google.com/file/d/1KwTjX9jo_n7EZrOCceDUMyLp50t33AFd/view?usp=sharing"
-            },
-            {
               "label": "Code",
               "url": "https://github.com/SampurnGupta/multimodal-rag-chatbot"
             }
           ]
         },
         {
-          "title": "Vaani",
-          "subtitle": "Voice-first consultation memory for small clinics in India",
-          "date": "Nov 2026",
-          "result": "Structured clinical memory from spoken consultations",
-          "details": [],
-          "tech": [
-            "python",
-            "rag-pipelines",
-            "llms"
-          ],
-          "links": [
-            {
-              "label": "Code",
-              "url": "https://github.com/SampurnGupta/Vaani"
-            }
-          ]
-        },
-        {
           "title": "AgenticAI",
-          "subtitle": "Tangent multi-agent architecture via CrewAI & Google ADK",
+          "subtitle": "Multi-agent architecture via CrewAI & Google ADK",
           "date": "Nov 2026",
           "result": "Live multi-agent portfolio workflow",
           "details": [],
@@ -319,47 +319,8 @@
           ],
           "links": [
             {
-              "label": "Demo",
-              "url": "https://agentic-ai-rose-five.vercel.app"
-            },
-            {
               "label": "Code",
               "url": "https://github.com/SampurnGupta/AgenticAI"
-            }
-          ]
-        },
-        {
-          "title": "DevFlow NLP",
-          "subtitle": "Hybrid LinearSVC, DistilBERT & spaCy NER command classifier",
-          "date": "Apr 2026",
-          "result": "Spoken developer commands to structured JSON",
-          "details": [],
-          "tech": [
-            "python",
-            "scikit-learn",
-            "transformers"
-          ],
-          "links": [
-            {
-              "label": "Code",
-              "url": "https://github.com/SampurnGupta/DevFlow_NLP_Model"
-            }
-          ]
-        },
-        {
-          "title": "CryptoGlance",
-          "subtitle": "ML-powered cryptocurrency analytics dashboard",
-          "date": "Feb 2026",
-          "result": "Clustering, investment ranking & anomaly detection",
-          "details": [],
-          "tech": [
-            "python",
-            "scikit-learn"
-          ],
-          "links": [
-            {
-              "label": "Code",
-              "url": "https://github.com/SampurnGupta/CryptoGlance"
             }
           ]
         },
@@ -383,48 +344,41 @@
           ]
         },
         {
-          "title": "ESportle & CVNT API",
-          "subtitle": "Full-stack esports hub & activity booking REST API",
-          "date": "2025 – 2026",
-          "result": "Express + MongoDB backends with live API",
-          "details": [],
-          "tech": [
-            "javascript",
-            "node.js/express",
-            "mongodb",
-            "rest-api"
+          "title": "AlgoVisualizer",
+          "subtitle": "Interactive backtracking Sudoku solver & algorithm visualizer in Java",
+          "date": "2025",
+          "result": "Step-by-step constraint & backtracking visualization",
+          "details": [
+            "Built in Java to animate recursive backtracking and constraint propagation in real time, making state-space search intuitive to debug and learn."
           ],
-          "links": [
-            {
-              "label": "Live API",
-              "url": "https://cvnt-assignmnet.vercel.app"
-            },
-            {
-              "label": "ESportle",
-              "url": "https://github.com/SampurnGupta/ESportle"
-            }
-          ]
-        },
-        {
-          "title": "FlappyBird (Console) & AlgoVisualizer",
-          "subtitle": "C++ ASCII console game & Java backtracking Sudoku visualizer",
-          "date": "2025 – 2026",
-          "result": "Systems & DSA foundations in C++ and Java",
-          "details": [],
           "tech": [
-            "c++",
             "java",
             "dsa",
             "oop"
           ],
           "links": [
             {
-              "label": "C++",
-              "url": "https://github.com/SampurnGupta/FlappyBird"
-            },
-            {
-              "label": "Java",
+              "label": "Code",
               "url": "https://github.com/SampurnGupta/AlgoVisualizer"
+            }
+          ]
+        },
+        {
+          "title": "FlappyBird (Console)",
+          "subtitle": "ASCII-style Flappy Bird built in C++ for the Windows console",
+          "date": "2026",
+          "result": "Real-time terminal game loop, physics & collision in C++",
+          "details": [
+            "Implemented frame-paced console rendering, gravity physics, procedural pipe obstacles, and score tracking purely in C++ without external graphics libraries."
+          ],
+          "tech": [
+            "c++",
+            "oop"
+          ],
+          "links": [
+            {
+              "label": "Code",
+              "url": "https://github.com/SampurnGupta/FlappyBird"
             }
           ]
         }
@@ -435,28 +389,19 @@
       "heading": "Recognition & Responsibilities",
       "items": [
         {
-          "title": "Eightfold AI Hackathon",
-          "subtitle": "IIT Kanpur · 2nd Runner-Up",
-          "date": "2025",
-          "result": "Top 3 of 200+ teams (IITs & NITs)",
-          "details": [],
-          "tech": [],
-          "links": []
-        },
-        {
           "title": "Promptwars x Outliers Hackathon",
           "subtitle": "2nd place",
-          "date": "",
+          "date": "Oct 2026",
           "result": "",
           "details": [],
           "tech": [],
           "links": []
         },
         {
-          "title": "Smart India Hackathon 2023",
-          "subtitle": "National Finalist",
-          "date": "2023",
-          "result": "Top 0.5% of 50,000+ submissions",
+          "title": "Eightfold AI Hackathon",
+          "subtitle": "IIT Kanpur · 2nd Runner-Up",
+          "date": "2025",
+          "result": "Top 3 of 200+ teams (IITs & NITs)",
           "details": [],
           "tech": [],
           "links": []
@@ -482,8 +427,17 @@
         {
           "title": "Lead, Melange",
           "subtitle": "BMU's flagship cultural fest",
-          "date": "2024",
+          "date": "2025",
           "result": "",
+          "details": [],
+          "tech": [],
+          "links": []
+        },
+        {
+          "title": "Smart India Hackathon 2023",
+          "subtitle": "National Finalist",
+          "date": "2023",
+          "result": "Top 0.5% of 50,000+ submissions",
           "details": [],
           "tech": [],
           "links": []
@@ -536,6 +490,10 @@
       ]
     }
   ],
+  "skillNotes": {
+    "transformers": "Applied across AI/ML & NLP projects (e.g. DevFlow NLP with DistilBERT)",
+    "mongodb": "Used across personal backend & database projects (e.g. ESportle, CVNT API)"
+  },
   "skills": [
     {
       "category": "Languages",
@@ -616,8 +574,8 @@
     },
     {
       "src": "photos/Traditions.jpg",
-      "alt": "Traditions",
-      "caption": "traditions"
+      "alt": "Traditionals",
+      "caption": "one in traditionals"
     },
     {
       "src": "photos/One for the recruiters.jpg",

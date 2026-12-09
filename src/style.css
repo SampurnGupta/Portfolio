@@ -157,7 +157,7 @@ body {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.1rem);
+  font-size: clamp(1.85rem, 1.4rem + 2.4vw, 3.1rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: transparent;
@@ -320,9 +320,47 @@ body {
   .top-left-nav,
   .top-nav {
     position: static;
+    padding-bottom: 0;
   }
   .page-shell {
     padding-top: 0.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .top-bars {
+    padding: 0.65rem 1rem 0;
+    gap: 0.4rem 0.5rem;
+  }
+  .top-nav {
+    gap: 0.35rem;
+  }
+  .season-chooser {
+    grid-template-columns: repeat(5, 30px);
+    padding: 2px 4px;
+  }
+  .season-btn {
+    width: 30px;
+  }
+  .season-thumb {
+    left: 4px;
+    width: 30px;
+    height: 30px;
+    transform: translate(calc(var(--season-idx) * 30px), -50%) scale(1);
+  }
+  @keyframes season-icon-pop {
+    0% { transform: translate(calc(var(--season-idx) * 30px), -50%) scale(0.65); }
+    65% { transform: translate(calc(var(--season-idx) * 30px), -50%) scale(1.14); }
+    100% { transform: translate(calc(var(--season-idx) * 30px), -50%) scale(1); }
+  }
+  .season-label {
+    left: calc(19px + var(--season-idx) * 30px);
+  }
+  .name-wrap {
+    padding-top: 1.65rem;
+  }
+  .terminal-box {
+    padding: 1.15rem 1.15rem 2.75rem;
   }
 }
 
@@ -592,6 +630,10 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
 @media (max-width: 560px) {
   .photos-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .photo-caption {
+    font-size: 0.88rem;
   }
 }
 

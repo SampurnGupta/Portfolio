@@ -26,9 +26,7 @@
       // Ignore storage restrictions
     }
 
-    const month = String(new Date().getMonth());
-    const mapped = cfg.defaultByMonth?.[month];
-    return mapped && order.includes(mapped) ? mapped : 'summer';
+    return order[Math.floor(Math.random() * order.length)] || 'autumn';
   }
 
   function applySeason(season, { persist = true, pop = false } = {}) {

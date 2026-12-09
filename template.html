@@ -32,7 +32,7 @@
         } catch (e) {}
       }
       if (!s) {
-        s = cfg.defaultByMonth[String(new Date().getMonth())] || 'summer';
+        s = cfg.order[Math.floor(Math.random() * cfg.order.length)] || 'autumn';
       }
       document.documentElement.setAttribute('data-season', s);
     })();

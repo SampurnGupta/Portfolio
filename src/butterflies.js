@@ -24,141 +24,107 @@
     };
   }
 
-  function getVisiblePerches() {
-    const targets = Array.from(
-      document.querySelectorAll('.section-heading, .entry-item')
-    );
-    const perches = [];
-    for (const target of targets) {
-      const r = target.getBoundingClientRect();
-      if (r.bottom < 20 || r.top > window.innerHeight - 20) continue;
-      // On desktop, perch just outside the right edge; on narrow screens, perch on the empty right side of headings
-      const hasOuterRight = r.right + 12 < window.innerWidth - SIZE - PAD;
-      if (!hasOuterRight && !target.classList.contains('section-heading')) continue;
-      const rawX = hasOuterRight ? r.right + 6 : window.innerWidth - SIZE - PAD;
-      const rawY = r.top + 2;
-      perches.push({
-        target,
-        offsetX: rawX - r.left,
-        offsetY: rawY - r.top,
-        ...clampToViewport(rawX, rawY),
-      });
-    }
-    if (perches.length === 0) {
-      perches.push({ target: null, x: window.innerWidth - 52, y: 80 });
-      perches.push({ target: null, x: PAD + 8, y: 180 });
-    }
-    return perches;
-  }
-
   const butterflies = [
-    { el: createButterflyEl('butterfly-1'), perch: null, x: 40, y: 120, flying: false, raf: 0 },
-    { el: createButterflyEl('butterfly-2'), perch: null, x: 200, y: 260, flying: false, raf: 0 },
+    {
+      el: createButterflyEl('butterfly-1'),
+      x: Math.max(PAD, window.innerWidth * 0.72),
+      y: 150,
+      vx: 0,
+      vy: 0,
+      offsetX: -28,
+      offsetY: -22,
+      seed: 1.7,
+      speed: 0.022,
+    },
+    {
+      el: createButterflyEl('butterfly-2'),
+      x: Math.max(PAD, window.innerWidth * 0.25),
+      y: 260,
+      vx: 0,
+      vy: 0,
+      offsetX: 26,
+      offsetY: 22,
+      seed: 4.9,
+      speed: 0.017,
+    },
   ];
 
-  function positionAt(b, x, y, angle = 0) {
-    const clamped = clampToViewport(x, y);
+  let pointerX = null;
+  let pointerY = null;
+
+  function renderButterfly(b, angle) {
+    const clamped = clampToViewport(b.x, b.y);
     b.x = clamped.x;
     b.y = clamped.y;
     b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg)`;
   }
 
-  function assignInitialPerches() {
-    const perches = getVisiblePerches();
-    butterflies.forEach((b, idx) => {
-      const p = perches[idx % perches.length];
-      b.perch = p;
-      positionAt(b, p.x, p.y, idx === 0 ? -8 : 8);
-    });
-  }
+  butterflies.forEach((b, idx) => renderButterfly(b, idx === 0 ? -8 : 8));
 
-  function followPerches() {
-    const perches = getVisiblePerches();
-    butterflies.forEach((b, idx) => {
-      if (b.flying) return;
-      if (b.perch && b.perch.target) {
-        const r = b.perch.target.getBoundingClientRect();
-        if (r.bottom >= 20 && r.top <= window.innerHeight - 20) {
-          positionAt(b, r.left + b.perch.offsetX, r.top + b.perch.offsetY, idx === 0 ? -8 : 8);
-          return;
-        }
-      }
-      const fallback = perches[idx % perches.length];
-      b.perch = fallback;
-      positionAt(b, fallback.x, fallback.y, idx === 0 ? -8 : 8);
-    });
-  }
-
-  function flyToNewPerch(b, otherB) {
-    if (reducedMotion || b.flying) return;
-    const perches = getVisiblePerches();
-    const candidates = perches.filter(
-      (p) => Math.hypot(p.x - b.x, p.y - b.y) > 50 && Math.hypot(p.x - otherB.x, p.y - otherB.y) > 35
-    );
-    const targetPerch = candidates[Math.floor(Math.random() * candidates.length)] || perches[0];
-    b.perch = targetPerch;
-    b.flying = true;
-    b.el.classList.add('is-flying');
-
-    const startX = b.x;
-    const startY = b.y;
-    const endX = targetPerch.x;
-    const endY = targetPerch.y;
-    const ctrlX = (startX + endX) / 2 + (Math.random() - 0.5) * 90;
-    const ctrlY = Math.min(startY, endY) - (35 + Math.random() * 45);
-    const duration = 680;
-    const startTime = performance.now();
-
-    function step(now) {
-      const t = Math.min(1, (now - startTime) / duration);
-      const ease = 1 - Math.pow(1 - t, 3);
-      const inv = 1 - ease;
-      const x = inv * inv * startX + 2 * inv * ease * ctrlX + ease * ease * endX;
-      const y = inv * inv * startY + 2 * inv * ease * ctrlY + ease * ease * endY;
-      const angle = (endX >= startX ? 12 : -12) * Math.sin(t * Math.PI);
-      positionAt(b, x, y, angle);
-      if (t < 1) {
-        b.raf = requestAnimationFrame(step);
-      } else {
-        b.flying = false;
-        b.el.classList.remove('is-flying');
-      }
-    }
-    b.raf = requestAnimationFrame(step);
-  }
-
-  function handlePointer(clientX, clientY) {
-    if (reducedMotion) return;
-    butterflies.forEach((b, idx) => {
-      const dist = Math.hypot(clientX - (b.x + SIZE / 2), clientY - (b.y + SIZE / 2));
-      if (dist < 85) {
-        flyToNewPerch(b, butterflies[1 - idx]);
-      }
-    });
-  }
-
-  window.addEventListener('mousemove', (e) => handlePointer(e.clientX, e.clientY), { passive: true });
+  window.addEventListener(
+    'mousemove',
+    (e) => {
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+    },
+    { passive: true }
+  );
   window.addEventListener(
     'touchstart',
     (e) => {
       const t = e.touches[0];
-      if (t) handlePointer(t.clientX, t.clientY);
+      if (t) {
+        pointerX = t.clientX;
+        pointerY = t.clientY;
+      }
     },
     { passive: true }
   );
-  window.addEventListener('scroll', followPerches, { passive: true });
-  window.addEventListener('resize', followPerches, { passive: true });
+  window.addEventListener(
+    'resize',
+    () => {
+      butterflies.forEach((b) => renderButterfly(b, 0));
+    },
+    { passive: true }
+  );
 
-  assignInitialPerches();
-
-  // Playful autonomous hops so visitors notice the butterflies even without hovering
   if (!reducedMotion) {
-    let turn = 0;
-    setInterval(() => {
-      if (document.hidden) return;
-      const idx = turn % butterflies.length;
-      turn += 1;
-      flyToNewPerch(butterflies[idx], butterflies[1 - idx]);
-    }, 3200);
+    let last = performance.now();
+    function tick(now) {
+      const dt = Math.min(48, Math.max(8, now - last));
+      last = now;
+      const t = now / 1000;
+
+      butterflies.forEach((b, idx) => {
+        if (document.hidden) return;
+        const factor = dt / 16.67;
+
+        // If cursor is known, gently drift toward cursor + organic wander; otherwise wander calmly
+        const targetX =
+          pointerX !== null
+            ? pointerX + b.offsetX + Math.sin(t * 1.4 + b.seed) * 34
+            : window.innerWidth * (idx === 0 ? 0.65 : 0.35) + Math.sin(t * 0.55 + b.seed) * 90;
+        const targetY =
+          pointerY !== null
+            ? pointerY + b.offsetY + Math.cos(t * 1.8 + b.seed) * 28
+            : window.innerHeight * (idx === 0 ? 0.32 : 0.58) + Math.cos(t * 0.7 + b.seed) * 70;
+
+        const dx = targetX - (b.x + SIZE / 2);
+        const dy = targetY - (b.y + SIZE / 2);
+
+        b.vx = b.vx * 0.92 + dx * b.speed * 0.08 * factor;
+        b.vy = b.vy * 0.92 + dy * b.speed * 0.08 * factor;
+
+        // Subtle random flutter wobble
+        b.x += b.vx + Math.sin(t * 3.1 + b.seed) * 0.45 * factor;
+        b.y += b.vy + Math.cos(t * 2.6 + b.seed) * 0.4 * factor;
+
+        const angle = Math.max(-18, Math.min(18, b.vx * 3.2));
+        renderButterfly(b, angle);
+      });
+
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
   }
 })();

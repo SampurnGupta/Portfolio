@@ -87,16 +87,21 @@
       elapsed += 22;
     }
 
-    elapsed += 140;
+    elapsed += 120;
     const outLine = document.createElement('div');
     outLine.className = 'terminal-out';
     body.appendChild(outLine);
-    timers.push(
-      setTimeout(() => {
-        if (!closed) outLine.textContent = String(pair.out || '');
-      }, elapsed)
-    );
-    elapsed += 360;
+    const outText = String(pair.out || '');
+    for (let j = 0; j < outText.length; j++) {
+      const ch = outText[j];
+      timers.push(
+        setTimeout(() => {
+          if (!closed) outLine.textContent += ch;
+        }, elapsed)
+      );
+      elapsed += 12;
+    }
+    elapsed += 240;
   });
 
   // Wait for user click/tap/keypress to enter (no auto-redirect)

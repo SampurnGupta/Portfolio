@@ -600,6 +600,23 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
   padding: 0.45rem;
   border: 1px dashed var(--border);
   border-radius: 8px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .photo-card:hover {
+    transform: scale(1.04) rotate(-1.5deg);
+    border-color: var(--accent);
+  }
+  .photo-card:nth-child(even):hover {
+    transform: scale(1.04) rotate(1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-card:hover {
+    transform: none !important;
+  }
 }
 
 .photo-img {
@@ -621,8 +638,9 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
 }
 
 .photo-caption {
-  margin-top: 0.5rem;
-  font-size: 0.85rem;
+  margin-top: 0.55rem;
+  font-size: 0.98rem;
+  text-align: center;
   color: var(--muted);
 }
 

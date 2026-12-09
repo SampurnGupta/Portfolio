@@ -169,7 +169,7 @@
         },
         {
           "title": "Technical Operations Lead",
-          "subtitle": "Institute of Innovation & Entrepreneurship (IIE)",
+          "subtitle": "Institute of Innovation & Entrepreneurship ",
           "date": "Sep 2025 – Aug 2026",
           "result": "~30% faster publishing turnaround",
           "details": [
@@ -240,6 +240,28 @@
           ]
         },
         {
+          "title": "Vaani",
+          "subtitle": "Voice-first consultation memory for small clinics in India",
+          "date": "Nov 2026",
+          "result": "Structured clinical memory from spoken consultations",
+          "details": [],
+          "tech": [
+            "python",
+            "rag-pipelines",
+            "llms"
+          ],
+          "links": [
+            {
+              "label": "Demo (prototype · API keys paused)",
+              "url": "https://vaani-7fs9.onrender.com/"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/SampurnGupta/Vaani"
+            }
+          ]
+        },
+        {
           "title": "DevPrompt",
           "subtitle": "Structured-prompting benchmarking research for LLMs",
           "date": "May 2026",
@@ -259,28 +281,6 @@
             {
               "label": "Code",
               "url": "https://github.com/SampurnGupta/DevPrompt"
-            }
-          ]
-        },
-                {
-          "title": "Vaani",
-          "subtitle": "Voice-first consultation memory for small clinics in India",
-          "date": "Nov 2026",
-          "result": "Structured clinical memory from spoken consultations",
-          "details": [],
-          "tech": [
-            "python",
-            "rag-pipelines",
-            "llms"
-          ],
-          "links": [
-            {
-              "label": "Demo (prototype · API keys paused)",
-              "url": "https://vaani-7fs9.onrender.com/"
-            },
-            {
-              "label": "Code",
-              "url": "https://github.com/SampurnGupta/Vaani"
             }
           ]
         },
@@ -309,7 +309,7 @@
         {
           "title": "AgenticAI",
           "subtitle": "Multi-agent architecture via CrewAI & Google ADK",
-          "date": "Nov 2026",
+          "date": "2026",
           "result": "Live multi-agent portfolio workflow",
           "details": [],
           "tech": [
@@ -321,25 +321,6 @@
             {
               "label": "Code",
               "url": "https://github.com/SampurnGupta/AgenticAI"
-            }
-          ]
-        },
-        {
-          "title": "SmartSoil",
-          "subtitle": "Flask backend + ML realtime soil & fertilizer advisor",
-          "date": "Feb 2026",
-          "result": "Realtime soil image analysis via Flask & ML",
-          "details": [],
-          "tech": [
-            "python",
-            "flask",
-            "scikit-learn",
-            "rest-api"
-          ],
-          "links": [
-            {
-              "label": "Code",
-              "url": "https://github.com/SampurnGupta/SmartSoil"
             }
           ]
         },
@@ -364,9 +345,28 @@
           ]
         },
         {
+          "title": "SmartSoil",
+          "subtitle": "Flask backend + ML realtime soil & fertilizer advisor",
+          "date": "Sep 2024",
+          "result": "Realtime soil image analysis via Flask & ML",
+          "details": [],
+          "tech": [
+            "python",
+            "flask",
+            "scikit-learn",
+            "rest-api"
+          ],
+          "links": [
+            {
+              "label": "Code",
+              "url": "https://github.com/SampurnGupta/SmartSoil"
+            }
+          ]
+        },
+        {
           "title": "FlappyBird (Console)",
           "subtitle": "ASCII-style Flappy Bird built in C++ for the Windows console",
-          "date": "2026",
+          "date": "2024",
           "result": "Real-time terminal game loop, physics & collision in C++",
           "details": [
             "Implemented frame-paced console rendering, gravity physics, procedural pipe obstacles, and score tracking purely in C++ without external graphics libraries."
@@ -416,8 +416,8 @@
           "links": []
         },
         {
-          "title": "Head of Sponsorship",
-          "subtitle": "Propel PitchFest 2025 (ACIC-BMU)",
+          "title": "Lead, Melange",
+          "subtitle": "BMU's flagship cultural fest",
           "date": "2025",
           "result": "",
           "details": [],
@@ -425,9 +425,9 @@
           "links": []
         },
         {
-          "title": "Lead, Melange",
-          "subtitle": "BMU's flagship cultural fest",
-          "date": "2025",
+          "title": "Head of Sponsorship",
+          "subtitle": "Propel PitchFest 2025 (ACIC-BMU)",
+          "date": "2024",
           "result": "",
           "details": [],
           "tech": [],

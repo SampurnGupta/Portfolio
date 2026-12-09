@@ -2,32 +2,32 @@
   "meta": {
     "name": "Sampurn Gupta",
     "role": "Software Engineer",
-    "domain": "sampurngupta.dev",
-    "location": "Gurugram / Lucknow, India",
-    "intro": "I build backend systems, ML/LLM pipelines, and automation tools. My work spans distributed systems (a DHT routing library at IIT Kanpur), RAG chatbots with streaming, portfolio optimization with multi-agent debate, and LLM benchmarking research.",
+    "domain": "sampurn.tech",
+    "location": "Gurugram / Noida / Lucknow, India",
+    "intro": "I'm Curious. I build. I Learn. Things that intrigue me: Prolly backend systems, Scalable LLM pipelines, and automation tools.",
     "social": {
       "github": "https://github.com/SampurnGupta",
       "linkedin": "https://www.linkedin.com/in/sampurngupta/",
       "leetcode": "https://leetcode.com/u/DivyaSam/",
       "codechef": "https://codechef.com/users/vivas_tale_53",
-      "emailUser": "sampurngupta.work",
+      "emailUser": "sampurngupta325",
       "emailDomain": "gmail.com"
     }
   },
-  "resumeUrl": "TODO",
+  "resumeUrl": "https://drive.google.com/file/d/1Zq2EU4SBidY9fOI--Tzg7o-2tro5NqIQ/view?usp=sharing",
   "terminal": {
     "lines": [
       {
         "cmd": "$ whoami",
-        "out": "Sampurn Gupta, final-year CS student"
+        "out": "Sampurn Gupta, Computer Science Engineer"
       },
       {
         "cmd": "$ cat now.txt",
-        "out": "Interning at sew.ai. Building LLM systems that check their own claims."
+        "out": "Interning at SEW.ai. Building LLM-powered systems and quantitative finance tools, experience in microservices, Scalable RAG pipelines, and distributed systems."
       },
       {
         "cmd": "$ ./enter",
-        "out": "Come on in. Mind the butterflies."
+        "out": "Come on in. Just mind the butterflies!"
       }
     ]
   },
@@ -46,7 +46,13 @@
       "10": "autumn",
       "11": "winter"
     },
-    "order": ["winter", "spring", "summer", "monsoon", "autumn"],
+    "order": [
+      "winter",
+      "spring",
+      "summer",
+      "monsoon",
+      "autumn"
+    ],
     "items": {
       "winter": {
         "label": "Winter",
@@ -151,12 +157,12 @@
       "heading": "Experience",
       "items": [
         {
-          "title": "sew.ai",
+          "title": "SEW.ai",
           "subtitle": "Software Engineer Intern",
-          "date": "TODO: dates",
-          "result": "TODO: two shareable lines",
+          "date": "Jan 2027",
+          "result": "Yet to Join",
           "details": [
-            "TODO: dates and two shareable lines"
+            "Yet to Join"
           ],
           "tech": [],
           "links": []
@@ -171,7 +177,12 @@
             "Gathered requirements; built prototypes: websites, portfolios, chatbots, automation tools.",
             "Improved SEO via keyword targeting, meta tags, internal linking, sitemap, and page-speed work."
           ],
-          "tech": ["n8n", "webhooks", "rest-api", "bash"],
+          "tech": [
+            "n8n",
+            "webhooks",
+            "rest-api",
+            "bash"
+          ],
           "links": []
         },
         {
@@ -184,7 +195,9 @@
             "Cut average network latency ~25% through iterative optimization and edge-case testing.",
             "Designed modular Dart components for routing abstraction and diagnostics, adopted by internal teams."
           ],
-          "tech": ["distributed-systems"],
+          "tech": [
+            "distributed-systems"
+          ],
           "links": []
         }
       ]
@@ -202,10 +215,28 @@
             "70+ asset universe, 5K+ Monte Carlo paths with Indian LTCG tax and inflation modelling.",
             "5-persona AI debate arena with Critic agent powered by Groq/LLaMA 3.3."
           ],
-          "tech": ["python", "sql", "fastapi", "postgresql", "redis", "docker", "github-actions", "aws-gcp", "prometheus", "grafana", "llms"],
+          "tech": [
+            "python",
+            "sql",
+            "fastapi",
+            "postgresql",
+            "redis",
+            "docker",
+            "github-actions",
+            "aws-gcp",
+            "prometheus",
+            "grafana",
+            "llms"
+          ],
           "links": [
-            { "label": "Demo", "url": "https://tangent-livid.vercel.app/" },
-            { "label": "Code", "url": "https://github.com/SampurnGupta/Tangent" }
+            {
+              "label": "Demo",
+              "url": "https://tangent-livid.vercel.app/"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/SampurnGupta/Tangent"
+            }
           ]
         },
         {
@@ -216,10 +247,19 @@
           "details": [
             "6-phase evaluation pipeline across 432 API calls measuring structured JSON prompting vs. free-form."
           ],
-          "tech": ["python", "llms"],
+          "tech": [
+            "python",
+            "llms"
+          ],
           "links": [
-            { "label": "Paper", "url": "https://1drv.ms/b/c/53909cc74b48d2b2/IQB1hYebXJnoT5LrYM7paeNTAV-2yVolAR7jsui2hBOk_74?e=hseu6G" },
-            { "label": "Code", "url": "https://github.com/SampurnGupta/DevPrompt" }
+            {
+              "label": "Paper",
+              "url": "https://1drv.ms/b/c/53909cc74b48d2b2/IQB1hYebXJnoT5LrYM7paeNTAV-2yVolAR7jsui2hBOk_74?e=hseu6G"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/SampurnGupta/DevPrompt"
+            }
           ]
         },
         {
@@ -230,10 +270,22 @@
           "details": [
             "Supports text, URL, PDF, DOCX, image/OCR, and YouTube inputs with Node.js, ChromaDB, Ollama, and Groq."
           ],
-          "tech": ["javascript", "node.js/express", "rag-pipelines", "llms", "embeddings"],
+          "tech": [
+            "javascript",
+            "node.js/express",
+            "rag-pipelines",
+            "llms",
+            "embeddings"
+          ],
           "links": [
-            { "label": "Demo", "url": "https://drive.google.com/file/d/1KwTjX9jo_n7EZrOCceDUMyLp50t33AFd/view?usp=sharing" },
-            { "label": "Code", "url": "https://github.com/SampurnGupta/multimodal-rag-chatbot" }
+            {
+              "label": "Demo",
+              "url": "https://drive.google.com/file/d/1KwTjX9jo_n7EZrOCceDUMyLp50t33AFd/view?usp=sharing"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/SampurnGupta/multimodal-rag-chatbot"
+            }
           ]
         },
         {
@@ -242,9 +294,16 @@
           "date": "Nov 2026",
           "result": "Structured clinical memory from spoken consultations",
           "details": [],
-          "tech": ["python", "rag-pipelines", "llms"],
+          "tech": [
+            "python",
+            "rag-pipelines",
+            "llms"
+          ],
           "links": [
-            { "label": "Code", "url": "https://github.com/SampurnGupta/Vaani" }
+            {
+              "label": "Code",
+              "url": "https://github.com/SampurnGupta/Vaani"
+            }
           ]
         },
         {
@@ -253,10 +312,20 @@
           "date": "Nov 2026",
           "result": "Live multi-agent portfolio workflow",
           "details": [],
-          "tech": ["python", "fastapi", "llms"],
+          "tech": [
+            "python",
+            "fastapi",
+            "llms"
+          ],
           "links": [
-            { "label": "Demo", "url": "https://agentic-ai-rose-five.vercel.app" },
-            { "label": "Code", "url": "https://github.com/SampurnGupta/AgenticAI" }
+            {
+              "label": "Demo",
+              "url": "https://agentic-ai-rose-five.vercel.app"
+            },
+            {
+              "label": "Code",
+              "url": "https://github.com/SampurnGupta/AgenticAI"
+            }
           ]
         },
         {
@@ -265,9 +334,16 @@
           "date": "Apr 2026",
           "result": "Spoken developer commands to structured JSON",
           "details": [],
-          "tech": ["python", "scikit-learn", "transformers"],
+          "tech": [
+            "python",
+            "scikit-learn",
+            "transformers"
+          ],
           "links": [
-            { "label": "Code", "url": "https://github.com/SampurnGupta/DevFlow_NLP_Model" }
+            {
+              "label": "Code",
+              "url": "https://github.com/SampurnGupta/DevFlow_NLP_Model"
+            }
           ]
         },
         {
@@ -276,9 +352,15 @@
           "date": "Feb 2026",
           "result": "Clustering, investment ranking & anomaly detection",
           "details": [],
-          "tech": ["python", "scikit-learn"],
+          "tech": [
+            "python",
+            "scikit-learn"
+          ],
           "links": [
-            { "label": "Code", "url": "https://github.com/SampurnGupta/CryptoGlance" }
+            {
+              "label": "Code",
+              "url": "https://github.com/SampurnGupta/CryptoGlance"
+            }
           ]
         },
         {
@@ -287,9 +369,17 @@
           "date": "Feb 2026",
           "result": "Realtime soil image analysis via Flask & ML",
           "details": [],
-          "tech": ["python", "flask", "scikit-learn", "rest-api"],
+          "tech": [
+            "python",
+            "flask",
+            "scikit-learn",
+            "rest-api"
+          ],
           "links": [
-            { "label": "Code", "url": "https://github.com/SampurnGupta/SmartSoil" }
+            {
+              "label": "Code",
+              "url": "https://github.com/SampurnGupta/SmartSoil"
+            }
           ]
         },
         {
@@ -298,10 +388,21 @@
           "date": "2025 – 2026",
           "result": "Express + MongoDB backends with live API",
           "details": [],
-          "tech": ["javascript", "node.js/express", "mongodb", "rest-api"],
+          "tech": [
+            "javascript",
+            "node.js/express",
+            "mongodb",
+            "rest-api"
+          ],
           "links": [
-            { "label": "Live API", "url": "https://cvnt-assignmnet.vercel.app" },
-            { "label": "ESportle", "url": "https://github.com/SampurnGupta/ESportle" }
+            {
+              "label": "Live API",
+              "url": "https://cvnt-assignmnet.vercel.app"
+            },
+            {
+              "label": "ESportle",
+              "url": "https://github.com/SampurnGupta/ESportle"
+            }
           ]
         },
         {
@@ -310,10 +411,21 @@
           "date": "2025 – 2026",
           "result": "Systems & DSA foundations in C++ and Java",
           "details": [],
-          "tech": ["c++", "java", "dsa", "oop"],
+          "tech": [
+            "c++",
+            "java",
+            "dsa",
+            "oop"
+          ],
           "links": [
-            { "label": "C++", "url": "https://github.com/SampurnGupta/FlappyBird" },
-            { "label": "Java", "url": "https://github.com/SampurnGupta/AlgoVisualizer" }
+            {
+              "label": "C++",
+              "url": "https://github.com/SampurnGupta/FlappyBird"
+            },
+            {
+              "label": "Java",
+              "url": "https://github.com/SampurnGupta/AlgoVisualizer"
+            }
           ]
         }
       ]
@@ -390,7 +502,13 @@
           "details": [
             "Core coursework in Data Structures, Algorithms, OOP, DBMS, Operating Systems, and Distributed Systems."
           ],
-          "tech": ["dsa", "oop", "dbms", "os", "distributed-systems"],
+          "tech": [
+            "dsa",
+            "oop",
+            "dbms",
+            "os",
+            "distributed-systems"
+          ],
           "links": []
         },
         {
@@ -421,48 +539,100 @@
   "skills": [
     {
       "category": "Languages",
-      "items": ["c++", "java", "python", "javascript", "sql"]
+      "items": [
+        "c++",
+        "java",
+        "python",
+        "javascript",
+        "sql"
+      ]
     },
     {
       "category": "Backend",
-      "items": ["fastapi", "flask", "node.js/express"]
+      "items": [
+        "fastapi",
+        "flask",
+        "node.js/express"
+      ]
     },
     {
       "category": "ML & AI",
-      "items": ["scikit-learn", "rag-pipelines", "llms", "embeddings", "transformers"]
+      "items": [
+        "scikit-learn",
+        "rag-pipelines",
+        "llms",
+        "embeddings",
+        "transformers"
+      ]
     },
     {
       "category": "Automation",
-      "items": ["n8n", "webhooks", "rest-api", "bash"]
+      "items": [
+        "n8n",
+        "webhooks",
+        "rest-api",
+        "bash"
+      ]
     },
     {
       "category": "Data",
-      "items": ["mongodb", "postgresql", "redis"]
+      "items": [
+        "mongodb",
+        "postgresql",
+        "redis"
+      ]
     },
     {
       "category": "DevOps",
-      "items": ["docker", "github-actions", "aws-gcp", "prometheus", "grafana"]
+      "items": [
+        "docker",
+        "github-actions",
+        "aws-gcp",
+        "prometheus",
+        "grafana"
+      ]
     },
     {
       "category": "Fundamentals",
-      "items": ["dsa", "oop", "dbms", "os", "distributed-systems"]
+      "items": [
+        "dsa",
+        "oop",
+        "dbms",
+        "os",
+        "distributed-systems"
+      ]
     }
   ],
   "photos": [
     {
-      "src": "",
-      "alt": "Placeholder photo 1",
-      "caption": "TODO: photo 1 caption"
+      "src": "photos/Travelling1.jpeg",
+      "alt": "Travelling",
+      "caption": "i love travelling"
     },
     {
-      "src": "",
-      "alt": "Placeholder photo 2",
-      "caption": "TODO: photo 2 caption"
+      "src": "photos/Yeah i Lift.jpg",
+      "alt": "Lifting",
+      "caption": "yeah, i lift"
     },
     {
-      "src": "",
-      "alt": "Placeholder photo 3",
-      "caption": "TODO: photo 3 caption"
+      "src": "photos/Traditions.jpg",
+      "alt": "Traditions",
+      "caption": "traditions"
+    },
+    {
+      "src": "photos/One for the recruiters.jpg",
+      "alt": "One for the recruiters",
+      "caption": "one for the recruiters"
+    },
+    {
+      "src": "photos/Still lift.jpg",
+      "alt": "Still lifting",
+      "caption": "i still lift"
+    },
+    {
+      "src": "photos/Travelling2.jpeg",
+      "alt": "Still travelling",
+      "caption": "prolly am still travelling"
     }
   ]
 }

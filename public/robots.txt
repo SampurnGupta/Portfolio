@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sampurngupta.dev/sitemap.xml
+Sitemap: https://sampurn.tech/sitemap.xml

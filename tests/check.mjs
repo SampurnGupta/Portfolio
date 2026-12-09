@@ -41,7 +41,7 @@ const MIME_TYPES = {
 function startStaticServer(rootDir, port = 4173) {
   return new Promise((resolve, reject) => {
     const server = http.createServer((req, res) => {
-      const urlPath = (req.url || '/').split('?')[0];
+      const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
       let filePath = path.join(rootDir, urlPath === '/' ? 'index.html' : urlPath);
       if (!filePath.startsWith(rootDir)) {
         res.writeHead(403);
@@ -190,7 +190,7 @@ async function run() {
       const bodyText = await page.textContent('body');
       const expectedEntries = [
         'Sampurn Gupta',
-        'sew.ai',
+        'SEW.ai',
         'Technical Operations Lead',
         'Application Developer Intern',
         'Tangent',
@@ -213,20 +213,20 @@ async function run() {
       const page = await ctx.newPage();
       await page.goto(srv.url, { waitUntil: 'networkidle' });
 
-      // Resume button hidden when TODO
-      const resumeLinkCount = await page.locator('a', { hasText: 'Résumé' }).count();
-      if (resumeLinkCount !== 0) {
-        failures.push('[step3] Résumé link should be hidden while resumeUrl is TODO');
+      // Resume button present and linked (resumeUrl is set)
+      const resumeHref = await page.locator('#resume-pill').getAttribute('href');
+      if (!resumeHref || !resumeHref.includes('drive.google.com')) {
+        failures.push(`[step3] Expected #resume-pill href to Google Drive, got "${resumeHref}"`);
       }
 
       // Email not in initial HTML, assembled on click
       const initialHtml = await page.content();
-      if (initialHtml.includes('sampurngupta.work@gmail.com')) {
+      if (initialHtml.includes('sampurngupta325@gmail.com')) {
         failures.push('[step3] Email should not appear as plain text in initial HTML');
       }
       await page.click('#email-btn');
       const emailText = await page.textContent('#email-btn');
-      if (emailText?.trim() !== 'sampurngupta.work@gmail.com') {
+      if (emailText?.trim() !== 'sampurngupta325@gmail.com') {
         failures.push(`[step3] Expected assembled email on click, got "${emailText}"`);
       }
 
@@ -508,7 +508,7 @@ async function run() {
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.click('#email-btn');
       const emailText = await page.textContent('#email-btn');
-      if (emailText?.trim() !== 'sampurngupta.work@gmail.com') {
+      if (emailText?.trim() !== 'sampurngupta325@gmail.com') {
         failures.push('[step8] Links/buttons should remain clickable with butterflies present');
       }
       await ctx.close();
@@ -562,14 +562,14 @@ async function run() {
     }
 
     if (STEP >= 10) {
-      // 1. Verify 3 clearly labelled photo placeholders on page
+      // 1. Verify all 6 photos rendered as WebP images
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       await ctx.addInitScript(() => sessionStorage.setItem('portfolio-welcome-seen', '1'));
       const page = await ctx.newPage();
       await page.goto(srv.url, { waitUntil: 'networkidle' });
-      const placeholderCount = await page.locator('.photo-placeholder').count();
-      if (placeholderCount !== 3) {
-        failures.push(`[step10] Expected 3 photo placeholders, got ${placeholderCount}`);
+      const imgCount = await page.locator('.photo-img').count();
+      if (imgCount !== 6) {
+        failures.push(`[step10] Expected 6 .photo-img elements, got ${imgCount}`);
       }
       await ctx.close();
 

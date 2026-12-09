@@ -194,14 +194,18 @@ export async function processPhoto(inputPath, outputPath) {
     .toFile(outputPath);
 }
 
+function photoSlug(filename) {
+  const base = path.basename(filename, path.extname(filename));
+  return base.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 function renderPhotos(photos) {
   return photos
     .map((p, idx) => {
       const hasSrc = p.src && p.src !== 'TODO';
       let resolvedSrc = '';
       if (hasSrc) {
-        const base = path.basename(p.src, path.extname(p.src));
-        resolvedSrc = `/photos/${base}.webp`;
+        resolvedSrc = `/photos/${photoSlug(p.src)}.webp`;
       }
       const mediaHtml = resolvedSrc
         ? `<img class="photo-img" src="${escapeHtml(resolvedSrc)}" alt="${escapeHtml(p.alt || '')}" loading="lazy">`
@@ -360,8 +364,7 @@ async function build() {
     fs.mkdirSync(photosDestDir, { recursive: true });
     for (const file of fs.readdirSync(photosSrcDir)) {
       if (/\.(jpe?g|png|webp|avif|tiff?)$/i.test(file)) {
-        const base = path.basename(file, path.extname(file));
-        await processPhoto(path.join(photosSrcDir, file), path.join(photosDestDir, `${base}.webp`));
+        await processPhoto(path.join(photosSrcDir, file), path.join(photosDestDir, `${photoSlug(file)}.webp`));
       }
     }
   }

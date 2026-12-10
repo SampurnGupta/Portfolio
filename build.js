@@ -305,7 +305,7 @@ function renderJsonLd(content) {
         jobTitle: content.meta.role,
         description: content.meta.intro.replace(/\s+/g, ' ').trim(),
         url: `${baseUrl}/`,
-        image: `${baseUrl}/og-image.png`,
+        image: `${baseUrl}/og-image-v2.png`,
         address: {
           '@type': 'PostalAddress',
           addressLocality: content.meta.location || 'India',
@@ -453,7 +453,7 @@ function renderCaseStudyJsonLd(item, content) {
         headline: `${item.title} — Case Study`,
         description: cs.tagline || item.subtitle || '',
         url: pageUrl,
-        image: `${baseUrl}/og-image.png`,
+        image: `${baseUrl}/og-image-v2.png`,
         author: { '@type': 'Person', name: content.meta.name, url: `${baseUrl}/` },
         ...(Array.isArray(item.tech) && item.tech.length ? { keywords: item.tech.join(', ') } : {}),
         ...(codeLink ? { mainEntity: { '@type': 'SoftwareSourceCode', name: item.title, codeRepository: codeLink } } : {}),
@@ -523,11 +523,11 @@ function renderCaseStudyPage(item, content, seasonStyles, seasonConfigJson) {
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(desc)}">
   <meta property="og:url" content="https://${escapeHtml(domain)}/projects/${escapeHtml(cs.slug)}.html">
-  <meta property="og:image" content="https://${escapeHtml(domain)}/og-image.png">
+  <meta property="og:image" content="https://${escapeHtml(domain)}/og-image-v2.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(desc)}">
-  <meta name="twitter:image" content="https://${escapeHtml(domain)}/og-image.png">
+  <meta name="twitter:image" content="https://${escapeHtml(domain)}/og-image-v2.png">
   <script type="application/ld+json">${caseJsonLd}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
@@ -643,7 +643,7 @@ async function build() {
 
   let ogW = 1200;
   let ogH = 630;
-  const ogPath = path.join(PUBLIC_DIR, 'og-image.png');
+  const ogPath = path.join(PUBLIC_DIR, 'og-image-v2.png');
   if (fs.existsSync(ogPath)) {
     try {
       const meta = await sharp(ogPath).metadata();

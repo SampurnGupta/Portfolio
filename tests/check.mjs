@@ -593,7 +593,7 @@ async function run() {
     }
 
     if (STEP >= 11) {
-      const requiredFiles = ['404.html', 'robots.txt', 'sitemap.xml', 'og-image.png', 'favicon.svg', 'llms.txt', 'llms-full.txt'];
+      const requiredFiles = ['404.html', 'robots.txt', 'sitemap.xml', 'og-image-v2.png', 'favicon.svg', 'llms.txt', 'llms-full.txt'];
       for (const f of requiredFiles) {
         if (!fs.existsSync(path.join(DIST_DIR, f))) {
           failures.push(`[step11] Missing static asset in dist/: ${f}`);
@@ -603,9 +603,9 @@ async function run() {
       if (!llmsContent.includes('Sampurn Gupta') || !llmsContent.includes('https://sampurn.tech/') || !llmsContent.includes('/projects/tangent.html')) {
         failures.push('[step11] llms.txt missing expected identity, canonical URL, or case-study links');
       }
-      const ogMeta = await sharp(path.join(DIST_DIR, 'og-image.png')).metadata();
+      const ogMeta = await sharp(path.join(DIST_DIR, 'og-image-v2.png')).metadata();
       if (!ogMeta.width || !ogMeta.height || ogMeta.width < 200 || ogMeta.height < 200) {
-        failures.push(`[step11] og-image.png should be at least 200x200, got ${ogMeta.width}x${ogMeta.height}`);
+        failures.push(`[step11] og-image-v2.png should be at least 200x200, got ${ogMeta.width}x${ogMeta.height}`);
       }
       const ctx = await browser.newContext({ viewport: { width: 360, height: 800 } });
       const page = await ctx.newPage();

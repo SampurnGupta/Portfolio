@@ -854,6 +854,40 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
   color: var(--muted);
 }
 
+.case-header {
+  padding-top: 1.5rem;
+}
+
+.case-kicker {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.case-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.case-tagline {
+  margin: 0.65rem 0 0.9rem;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.case-bullets {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.case-bullets li {
+  margin-bottom: 0.45rem;
+}
+
 @media (max-width: 480px) {
   .header-meta {
     align-items: flex-start;

@@ -237,7 +237,52 @@
               "label": "Code",
               "url": "https://github.com/SampurnGupta/Tangent"
             }
-          ]
+          ],
+          "caseStudy": {
+            "slug": "tangent",
+            "tagline": "Multi-agent finance decision engine across 10 Dockerized FastAPI microservices.",
+            "sections": [
+              {
+                "heading": "10-Microservice Architecture",
+                "bullets": [
+                  "Split into 10 Dockerized FastAPI services (gateway, market data, Monte Carlo engine, tax/inflation model, multi-agent debate, critic, portfolio allocator, cache, auth, telemetry) behind PostgreSQL and Redis.",
+                  "Stateless compute workers scale independently from stateful persistence and Redis caching."
+                ]
+              },
+              {
+                "heading": "Agent Debate Visualization",
+                "bullets": [
+                  "5 distinct AI personas (macro, fundamentals, risk, quant, contrarian) argue allocation theses in structured rounds powered by Groq/LLaMA 3.3.",
+                  "A dedicated Critic agent challenges assumptions and surfaces a traceable reasoning log for every final weight."
+                ]
+              },
+              {
+                "heading": "Monte Carlo Simulation",
+                "bullets": [
+                  "Runs 5,000+ stochastic price paths over a 70+ asset universe to stress-test tail risk, drawdown, and Sharpe distributions."
+                ]
+              },
+              {
+                "heading": "Portfolio Optimization Workflow",
+                "bullets": [
+                  "Ingests user horizon and risk profile → filters 70+ assets → runs efficient-frontier & Monte Carlo simulation → applies Indian LTCG tax & inflation drag → runs 5-persona AI debate → outputs traceable allocation."
+                ]
+              },
+              {
+                "heading": "Prometheus & Grafana Monitoring",
+                "bullets": [
+                  "Instruments FastAPI endpoints and simulation queues with Prometheus metrics (latency, error rate, LLM token/turnaround time) visualized on Grafana dashboards."
+                ]
+              },
+              {
+                "heading": "Engineering Decisions & Trade-offs",
+                "bullets": [
+                  "Chose 10 isolated FastAPI services over a monolith so heavy Monte Carlo runs never block API or LLM orchestration, trading slightly higher Docker orchestration complexity for fault isolation.",
+                  "Used Redis caching for market & simulation snapshots to keep interactive UI updates fast despite multi-step LLM debate latency."
+                ]
+              }
+            ]
+          }
         },
         {
           "title": "Vaani",
@@ -259,7 +304,43 @@
               "label": "Code",
               "url": "https://github.com/SampurnGupta/Vaani"
             }
-          ]
+          ],
+          "caseStudy": {
+            "slug": "vaani",
+            "tagline": "Voice-first consultation memory for small clinics in India.",
+            "sections": [
+              {
+                "heading": "Speech-to-Text Pipeline",
+                "bullets": [
+                  "Captures clinic consultation audio and transcribes doctor–patient speech into timestamped text segments suited for fast-paced outpatient visits."
+                ]
+              },
+              {
+                "heading": "Structured Extraction",
+                "bullets": [
+                  "Extracts symptoms, vitals, diagnoses, prescribed medications, and follow-up instructions from raw transcripts into a clean clinical schema."
+                ]
+              },
+              {
+                "heading": "RAG Architecture",
+                "bullets": [
+                  "Indexes structured visit records so doctors can query a patient's longitudinal history in natural language and retrieve grounded past consultations."
+                ]
+              },
+              {
+                "heading": "Privacy & Data Handling",
+                "bullets": [
+                  "Minimizes retained raw audio after structured extraction and scopes retrieval strictly per patient record."
+                ]
+              },
+              {
+                "heading": "Example Consultation Workflow",
+                "bullets": [
+                  "Record visit audio → transcribe speech → extract structured clinical note → store in patient memory → query prior visits before the next follow-up."
+                ]
+              }
+            ]
+          }
         },
         {
           "title": "DevPrompt",
@@ -304,7 +385,43 @@
               "label": "Code",
               "url": "https://github.com/SampurnGupta/multimodal-rag-chatbot"
             }
-          ]
+          ],
+          "caseStudy": {
+            "slug": "multimodal-rag",
+            "tagline": "Privacy-focused multimodal RAG pipeline across 6 input types with cited, streamed answers.",
+            "sections": [
+              {
+                "heading": "Six Input Modalities",
+                "bullets": [
+                  "Unified ingestion for plain text, web URLs, PDFs, DOCX files, images (via OCR), and YouTube transcripts."
+                ]
+              },
+              {
+                "heading": "Document Ingestion",
+                "bullets": [
+                  "Normalizes each modality into clean text, applies semantic chunking, and deduplicates overlapping content before indexing."
+                ]
+              },
+              {
+                "heading": "Embedding & Retrieval Pipeline",
+                "bullets": [
+                  "Generates embeddings and indexes chunks in ChromaDB for low-latency semantic retrieval with session-aware memory."
+                ]
+              },
+              {
+                "heading": "Citation Generation",
+                "bullets": [
+                  "Attaches source metadata (document/URL/timestamp) to retrieved chunks so every generated claim traces back to its exact origin."
+                ]
+              },
+              {
+                "heading": "Streaming Responses",
+                "bullets": [
+                  "Streams LLM tokens from Ollama or Groq over Server-Sent Events (SSE) for immediate time-to-first-token feedback."
+                ]
+              }
+            ]
+          }
         },
         {
           "title": "AgenticAI",

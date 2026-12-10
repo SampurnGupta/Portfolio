@@ -624,6 +624,18 @@ async function run() {
       if (!hasSeo) {
         failures.push('[step11] Missing canonical/OpenGraph/Twitter/JSON-LD meta tags');
       }
+
+      // Verify generated case-study pages
+      for (const slug of ['tangent', 'vaani', 'multimodal-rag']) {
+        const csRes = await page.goto(`${srv.url}/projects/${slug}.html`, { waitUntil: 'networkidle' });
+        if (!csRes || csRes.status() !== 200) {
+          failures.push(`[step11] Case study /projects/${slug}.html failed to load`);
+        }
+        const csOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+        if (csOverflow) {
+          failures.push(`[step11] Horizontal overflow in /projects/${slug}.html`);
+        }
+      }
       await ctx.close();
     }
   } finally {

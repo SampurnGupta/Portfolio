@@ -113,11 +113,17 @@ function renderSections(sections) {
                 .join(' ')}</div>`
             : '';
 
-          const linksHtml = hasLinks
-            ? `<div class="entry-links">${item.links
-                .map(
-                  (l) =>
-                    `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`
+          const allLinks = [...(item.links || [])];
+          if (item.caseStudy?.slug) {
+            allLinks.unshift({ label: 'Case Study →', url: `/projects/${item.caseStudy.slug}.html`, internal: true });
+          }
+
+          const linksHtml = allLinks.length
+            ? `<div class="entry-links">${allLinks
+                .map((l) =>
+                  l.internal
+                    ? `<a href="${escapeHtml(l.url)}">${escapeHtml(l.label)}</a>`
+                    : `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`
                 )
                 .join('')}</div>`
             : '';
@@ -413,6 +419,98 @@ function renderLlmsTxt(content, { full = false } = {}) {
   return lines.join('\n');
 }
 
+function renderCaseStudyPage(item, content, seasonStyles, seasonConfigJson) {
+  const cs = item.caseStudy;
+  const domain = content.meta.domain || 'sampurn.tech';
+  const title = `${item.title} · Case Study · ${content.meta.name}`;
+  const desc = cs.tagline || item.subtitle || '';
+  const linksHtml = (item.links || [])
+    .map(
+      (l) =>
+        `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`
+    )
+    .join('\n        ');
+  const techHtml = (item.tech || [])
+    .map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`)
+    .join(' ');
+  const sectionsHtml = (cs.sections || [])
+    .map(
+      (sec) => `
+      <section class="portfolio-section">
+        <h2 class="section-heading">${escapeHtml(sec.heading)}</h2>
+        <ul class="case-bullets">
+          ${(sec.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('\n          ')}
+        </ul>
+      </section>`
+    )
+    .join('\n');
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(desc)}">
+  <link rel="canonical" href="https://${escapeHtml(domain)}/projects/${escapeHtml(cs.slug)}.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <style id="season-palettes">${seasonStyles}</style>
+  <script>
+    window.__SEASON_CONFIG__ = ${seasonConfigJson};
+    (function () {
+      var cfg = window.__SEASON_CONFIG__;
+      var p = new URLSearchParams(location.search).get('season');
+      var s = (p && cfg.order.indexOf(p) !== -1) ? p : null;
+      if (!s) {
+        try {
+          var saved = localStorage.getItem('portfolio-season');
+          if (saved && cfg.order.indexOf(saved) !== -1) s = saved;
+        } catch (e) {}
+      }
+      if (!s) s = cfg.order[Math.floor(Math.random() * cfg.order.length)] || 'autumn';
+      document.documentElement.setAttribute('data-season', s);
+    })();
+  </script>
+</head>
+<body>
+  <div class="top-bars">
+    <div class="top-left-nav">
+      <a class="resume-pill" href="/">← Portfolio</a>
+    </div>
+    <nav class="top-nav" aria-label="Season controls">
+      <div id="season-chooser" class="season-chooser" role="radiogroup" aria-label="Season">
+        <span class="season-track" aria-hidden="true"></span>
+        <span id="season-thumb" class="season-thumb" aria-hidden="true">❄️</span>
+        ${renderSeasonChooser(content.seasons)}
+        <span id="season-label" class="season-label" aria-live="polite">Winter</span>
+      </div>
+    </nav>
+  </div>
+
+  <main class="page-shell case-shell">
+    <header class="case-header">
+      <p class="case-kicker">${escapeHtml(item.date || 'Case Study')}${item.result ? ` · ${escapeHtml(item.result)}` : ''}</p>
+      <h1 class="case-title">${escapeHtml(item.title)}</h1>
+      <p class="case-tagline">${escapeHtml(desc)}</p>
+      ${techHtml ? `<div class="entry-tech">${techHtml}</div>` : ''}
+      ${linksHtml ? `<nav class="intro-links" aria-label="Project links">${linksHtml}</nav>` : ''}
+    </header>
+
+    ${sectionsHtml}
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/">← Back to ${escapeHtml(content.meta.name)}</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/theme.js" defer></script>
+</body>
+</html>`;
+}
+
 function renderFooterLinks(content) {
   const social = content.meta?.social || {};
   const links = [];
@@ -493,6 +591,19 @@ async function build() {
   fs.writeFileSync(path.join(DIST_DIR, 'index.html'), html, 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), renderLlmsTxt(content, { full: false }), 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'llms-full.txt'), renderLlmsTxt(content, { full: true }), 'utf8');
+
+  // Generate project case-study pages
+  const seasonStyles = renderSeasonStyles(content.seasons);
+  const projectsSec = (content.sections || []).find((s) => s.id === 'projects');
+  const caseItems = (projectsSec?.items || []).filter((it) => it.caseStudy?.slug);
+  if (caseItems.length > 0) {
+    const projectsDir = path.join(DIST_DIR, 'projects');
+    fs.mkdirSync(projectsDir, { recursive: true });
+    for (const item of caseItems) {
+      const pageHtml = renderCaseStudyPage(item, content, seasonStyles, seasonConfigJson);
+      fs.writeFileSync(path.join(projectsDir, `${item.caseStudy.slug}.html`), pageHtml, 'utf8');
+    }
+  }
 
   // Copy src/ static files (excluding src/photos which are processed to WebP)
   for (const entry of fs.readdirSync(SRC_DIR, { withFileTypes: true })) {

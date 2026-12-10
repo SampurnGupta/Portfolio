@@ -3,9 +3,15 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lines = Array.isArray(window.__TERMINAL_LINES__) ? window.__TERMINAL_LINES__ : [];
 
-  if (reducedMotion || lines.length === 0) return;
+  if (reducedMotion || lines.length === 0) {
+    document.documentElement.classList.remove('has-welcome-pending');
+    return;
+  }
   try {
-    if (sessionStorage.getItem(SESSION_KEY) === '1') return;
+    if (sessionStorage.getItem(SESSION_KEY) === '1') {
+      document.documentElement.classList.remove('has-welcome-pending');
+      return;
+    }
   } catch {
     // Continue if sessionStorage is unavailable
   }
@@ -48,6 +54,7 @@
       // Ignore storage errors
     }
     overlay.classList.add('is-closing');
+    document.documentElement.classList.remove('has-welcome-pending');
     setTimeout(() => {
       overlay.remove();
       window.dispatchEvent(new CustomEvent('welcomeclosed'));

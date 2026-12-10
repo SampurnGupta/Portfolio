@@ -66,6 +66,12 @@ body {
   }
 }
 
+html.has-welcome-pending .top-bars,
+html.has-welcome-pending .page-shell {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .page-shell {
   position: relative;
   z-index: 2;
@@ -322,7 +328,13 @@ body {
     position: static;
     padding-bottom: 0;
   }
-  .page-shell {
+  html.has-welcome-pending .top-bars,
+html.has-welcome-pending .page-shell {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.page-shell {
     padding-top: 0.75rem;
   }
 }

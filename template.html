@@ -35,6 +35,12 @@
         s = cfg.order[Math.floor(Math.random() * cfg.order.length)] || 'autumn';
       }
       document.documentElement.setAttribute('data-season', s);
+      try {
+        var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!rm && sessionStorage.getItem('portfolio-welcome-seen') !== '1') {
+          document.documentElement.classList.add('has-welcome-pending');
+        }
+      } catch (e) {}
     })();
   </script>
 </head>

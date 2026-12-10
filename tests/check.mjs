@@ -600,8 +600,12 @@ async function run() {
         }
       }
       const llmsContent = fs.readFileSync(path.join(DIST_DIR, 'llms.txt'), 'utf8');
-      if (!llmsContent.includes('Sampurn Gupta') || !llmsContent.includes('https://sampurn.tech/')) {
-        failures.push('[step11] llms.txt missing expected identity or canonical URL');
+      if (!llmsContent.includes('Sampurn Gupta') || !llmsContent.includes('https://sampurn.tech/') || !llmsContent.includes('/projects/tangent.html')) {
+        failures.push('[step11] llms.txt missing expected identity, canonical URL, or case-study links');
+      }
+      const ogMeta = await sharp(path.join(DIST_DIR, 'og-image.png')).metadata();
+      if (ogMeta.width !== 1200 || ogMeta.height !== 630) {
+        failures.push(`[step11] og-image.png should be 1200x630, got ${ogMeta.width}x${ogMeta.height}`);
       }
       const ctx = await browser.newContext({ viewport: { width: 360, height: 800 } });
       const page = await ctx.newPage();
@@ -618,22 +622,35 @@ async function run() {
             document.querySelector('link[rel="canonical"]') &&
             document.querySelector('link[rel="alternate"][title="LLMs.txt"]') &&
             document.querySelector('meta[property="og:title"]') &&
-            document.querySelector('meta[name="twitter:card"]')
+            document.querySelector('meta[name="twitter:card"]') &&
+            document.querySelectorAll('.case-study-btn').length === 3
         );
       });
       if (!hasSeo) {
-        failures.push('[step11] Missing canonical/OpenGraph/Twitter/JSON-LD meta tags');
+        failures.push('[step11] Missing canonical/OpenGraph/Twitter/JSON-LD meta tags or .case-study-btn');
       }
 
-      // Verify generated case-study pages
+      // Verify generated case-study pages & their JSON-LD/OG metadata
       for (const slug of ['tangent', 'vaani', 'multimodal-rag']) {
         const csRes = await page.goto(`${srv.url}/projects/${slug}.html`, { waitUntil: 'networkidle' });
         if (!csRes || csRes.status() !== 200) {
           failures.push(`[step11] Case study /projects/${slug}.html failed to load`);
         }
-        const csOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-        if (csOverflow) {
-          failures.push(`[step11] Horizontal overflow in /projects/${slug}.html`);
+        const csCheck = await page.evaluate(() => {
+          const ld = document.querySelector('script[type="application/ld+json"]')?.textContent;
+          let ldOk = false;
+          try {
+            const p = ld ? JSON.parse(ld) : null;
+            ldOk = Boolean(p && Array.isArray(p['@graph']) && p['@graph'].length === 3);
+          } catch {}
+          return {
+            overflow: document.documentElement.scrollWidth > window.innerWidth,
+            ldOk,
+            hasOg: Boolean(document.querySelector('meta[property="og:title"]')),
+          };
+        });
+        if (csCheck.overflow || !csCheck.ldOk || !csCheck.hasOg) {
+          failures.push(`[step11] Case study /projects/${slug}.html failed SEO/overflow check`);
         }
       }
       await ctx.close();

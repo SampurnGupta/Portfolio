@@ -854,6 +854,60 @@ a:focus-visible, .link-btn:focus-visible, button:focus-visible {
   color: var(--muted);
 }
 
+@property --glow-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.case-study-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--text);
+  background: var(--surface);
+  z-index: 1;
+}
+
+.case-study-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--glow-angle),
+    transparent 25%,
+    var(--accent) 50%,
+    var(--bloom-1) 68%,
+    transparent 88%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: case-glow-spin 3.2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes case-glow-spin {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study-btn::before {
+    animation: none;
+  }
+}
+
 .case-header {
   padding-top: 1.5rem;
 }

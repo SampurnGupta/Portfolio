@@ -122,7 +122,7 @@ function renderSections(sections) {
             ? `<div class="entry-links">${allLinks
                 .map((l) =>
                   l.internal
-                    ? `<a href="${escapeHtml(l.url)}">${escapeHtml(l.label)}</a>`
+                    ? `<a class="case-study-btn" href="${escapeHtml(l.url)}">${escapeHtml(l.label)}</a>`
                     : `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`
                 )
                 .join('')}</div>`
@@ -416,7 +416,69 @@ function renderLlmsTxt(content, { full = false } = {}) {
     lines.push(`- **${g.category}:** ${(g.items || []).join(', ')}`);
   }
   lines.push('');
+
+  const projSec = (content.sections || []).find((s) => s.id === 'projects');
+  const caseStudies = (projSec?.items || []).filter((it) => it.caseStudy?.slug);
+  if (caseStudies.length > 0) {
+    lines.push('## Case Studies');
+    lines.push('');
+    for (const csItem of caseStudies) {
+      const cs = csItem.caseStudy;
+      lines.push(`- [${csItem.title} Case Study](${baseUrl}/projects/${cs.slug}.html): ${cs.tagline}`);
+      if (full) {
+        for (const sec of cs.sections || []) {
+          lines.push(`  - **${sec.heading}**`);
+          for (const b of sec.bullets || []) {
+            lines.push(`    - ${b}`);
+          }
+        }
+      }
+    }
+    lines.push('');
+  }
   return lines.join('\n');
+}
+
+function renderCaseStudyJsonLd(item, content) {
+  const cs = item.caseStudy;
+  const domain = content.meta.domain || 'sampurn.tech';
+  const baseUrl = `https://${domain}`;
+  const pageUrl = `${baseUrl}/projects/${cs.slug}.html`;
+  const codeLink = (item.links || []).find((l) => l.label.toLowerCase().includes('code'))?.url;
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TechArticle',
+        headline: `${item.title} — Case Study`,
+        description: cs.tagline || item.subtitle || '',
+        url: pageUrl,
+        image: `${baseUrl}/og-image.png`,
+        author: { '@type': 'Person', name: content.meta.name, url: `${baseUrl}/` },
+        ...(Array.isArray(item.tech) && item.tech.length ? { keywords: item.tech.join(', ') } : {}),
+        ...(codeLink ? { mainEntity: { '@type': 'SoftwareSourceCode', name: item.title, codeRepository: codeLink } } : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: content.meta.name, item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: `${item.title} Case Study`, item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: (cs.sections || []).slice(0, 4).map((sec) => ({
+          '@type': 'Question',
+          name: `${item.title}: ${sec.heading}?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: (sec.bullets || []).join(' '),
+          },
+        })),
+      },
+    ],
+  };
+  return JSON.stringify(graph).replace(/</g, '\\u003c');
 }
 
 function renderCaseStudyPage(item, content, seasonStyles, seasonConfigJson) {
@@ -424,6 +486,7 @@ function renderCaseStudyPage(item, content, seasonStyles, seasonConfigJson) {
   const domain = content.meta.domain || 'sampurn.tech';
   const title = `${item.title} · Case Study · ${content.meta.name}`;
   const desc = cs.tagline || item.subtitle || '';
+  const caseJsonLd = renderCaseStudyJsonLd(item, content);
   const linksHtml = (item.links || [])
     .map(
       (l) =>
@@ -452,7 +515,20 @@ function renderCaseStudyPage(item, content, seasonStyles, seasonConfigJson) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(desc)}">
+  <meta name="author" content="${escapeHtml(content.meta.name)}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://${escapeHtml(domain)}/projects/${escapeHtml(cs.slug)}.html">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://${escapeHtml(domain)}/llms.txt">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(desc)}">
+  <meta property="og:url" content="https://${escapeHtml(domain)}/projects/${escapeHtml(cs.slug)}.html">
+  <meta property="og:image" content="https://${escapeHtml(domain)}/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(title)}">
+  <meta name="twitter:description" content="${escapeHtml(desc)}">
+  <meta name="twitter:image" content="https://${escapeHtml(domain)}/og-image.png">
+  <script type="application/ld+json">${caseJsonLd}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <style id="season-palettes">${seasonStyles}</style>

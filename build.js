@@ -641,10 +641,25 @@ async function build() {
     ),
   });
 
+  let ogW = 1200;
+  let ogH = 630;
+  const ogPath = path.join(PUBLIC_DIR, 'og-image.png');
+  if (fs.existsSync(ogPath)) {
+    try {
+      const meta = await sharp(ogPath).metadata();
+      if (meta.width && meta.height) {
+        ogW = meta.width;
+        ogH = meta.height;
+      }
+    } catch {}
+  }
+
   const html = template
     .replaceAll('{{TITLE}}', escapeHtml(`${content.meta.name} · ${content.meta.role}`))
     .replaceAll('{{DESCRIPTION}}', escapeHtml(content.meta.intro))
     .replaceAll('{{DOMAIN}}', escapeHtml(content.meta.domain || 'sampurn.tech'))
+    .replace('{{OG_WIDTH}}', String(ogW))
+    .replace('{{OG_HEIGHT}}', String(ogH))
     .replace('{{JSON_LD}}', renderJsonLd(content))
     .replace('{{SEASON_STYLES}}', renderSeasonStyles(content.seasons))
     .replace('{{SEASON_CONFIG}}', seasonConfigJson)

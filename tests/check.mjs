@@ -593,24 +593,36 @@ async function run() {
     }
 
     if (STEP >= 11) {
-      const requiredFiles = ['404.html', 'robots.txt', 'sitemap.xml', 'og-image.png', 'favicon.svg'];
+      const requiredFiles = ['404.html', 'robots.txt', 'sitemap.xml', 'og-image.png', 'favicon.svg', 'llms.txt', 'llms-full.txt'];
       for (const f of requiredFiles) {
         if (!fs.existsSync(path.join(DIST_DIR, f))) {
           failures.push(`[step11] Missing static asset in dist/: ${f}`);
         }
       }
+      const llmsContent = fs.readFileSync(path.join(DIST_DIR, 'llms.txt'), 'utf8');
+      if (!llmsContent.includes('Sampurn Gupta') || !llmsContent.includes('https://sampurn.tech/')) {
+        failures.push('[step11] llms.txt missing expected identity or canonical URL');
+      }
       const ctx = await browser.newContext({ viewport: { width: 360, height: 800 } });
       const page = await ctx.newPage();
       await page.goto(srv.url, { waitUntil: 'networkidle' });
       const hasSeo = await page.evaluate(() => {
+        const ld = document.querySelector('script[type="application/ld+json"]')?.textContent;
+        let ldOk = false;
+        try {
+          const parsed = ld ? JSON.parse(ld) : null;
+          ldOk = Boolean(parsed && Array.isArray(parsed['@graph']) && parsed['@graph'].length >= 3);
+        } catch {}
         return Boolean(
-          document.querySelector('link[rel="canonical"]') &&
+          ldOk &&
+            document.querySelector('link[rel="canonical"]') &&
+            document.querySelector('link[rel="alternate"][title="LLMs.txt"]') &&
             document.querySelector('meta[property="og:title"]') &&
             document.querySelector('meta[name="twitter:card"]')
         );
       });
       if (!hasSeo) {
-        failures.push('[step11] Missing canonical/OpenGraph/Twitter meta tags');
+        failures.push('[step11] Missing canonical/OpenGraph/Twitter/JSON-LD meta tags');
       }
       await ctx.close();
     }

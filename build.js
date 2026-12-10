@@ -265,6 +265,154 @@ function renderSeasonChooser(seasons) {
     .join('\n            ');
 }
 
+function renderJsonLd(content) {
+  const domain = content.meta.domain || 'sampurn.tech';
+  const baseUrl = `https://${domain}`;
+  const social = content.meta?.social || {};
+  const sameAs = [social.github, social.linkedin, social.leetcode, social.codechef].filter(Boolean);
+  const allSkills = (content.skills || []).flatMap((g) => g.items || []);
+  const projectsSec = (content.sections || []).find((s) => s.id === 'projects');
+  const expSec = (content.sections || []).find((s) => s.id === 'experience');
+  const eduSec = (content.sections || []).find((s) => s.id === 'education');
+
+  const projectSchemas = (projectsSec?.items || []).map((p) => {
+    const codeLink = (p.links || []).find((l) => l.label.toLowerCase().includes('code'))?.url;
+    const demoLink = (p.links || []).find((l) => !l.label.toLowerCase().includes('code'))?.url;
+    return {
+      '@type': 'SoftwareSourceCode',
+      name: p.title,
+      description: [p.subtitle, p.result].filter(Boolean).join(' — '),
+      ...(codeLink ? { codeRepository: codeLink } : {}),
+      ...(demoLink ? { url: demoLink } : {}),
+      ...(Array.isArray(p.tech) && p.tech.length ? { programmingLanguage: p.tech } : {}),
+      author: { '@id': `${baseUrl}/#person` },
+    };
+  });
+
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': `${baseUrl}/#person`,
+        name: content.meta.name,
+        jobTitle: content.meta.role,
+        description: content.meta.intro.replace(/\s+/g, ' ').trim(),
+        url: `${baseUrl}/`,
+        image: `${baseUrl}/og-image.png`,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: content.meta.location || 'India',
+          addressCountry: 'IN',
+        },
+        alumniOf: {
+          '@type': 'CollegeOrUniversity',
+          name: 'BML Munjal University',
+        },
+        knowsAbout: allSkills,
+        sameAs,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${baseUrl}/#website`,
+        url: `${baseUrl}/`,
+        name: `${content.meta.name} · ${content.meta.role}`,
+        description: content.meta.intro.replace(/\s+/g, ' ').trim(),
+        publisher: { '@id': `${baseUrl}/#person` },
+      },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${baseUrl}/#profile`,
+        url: `${baseUrl}/`,
+        name: `${content.meta.name} · Portfolio`,
+        mainEntity: { '@id': `${baseUrl}/#person` },
+        hasPart: projectSchemas,
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: `Who is ${content.meta.name}?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `${content.meta.name} is a ${content.meta.role} based in ${content.meta.location}. ${content.meta.intro.replace(/\s+/g, ' ').trim()}`,
+            },
+          },
+          {
+            '@type': 'Question',
+            name: `What projects has ${content.meta.name} built?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: (projectsSec?.items || [])
+                .map((p) => `${p.title}: ${p.subtitle}${p.result ? ` (${p.result})` : ''}`)
+                .join('; '),
+            },
+          },
+          {
+            '@type': 'Question',
+            name: `What is ${content.meta.name}'s experience and education?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: [
+                ...(expSec?.items || []).map((e) => `${e.title} at ${e.subtitle} (${e.date})`),
+                ...(eduSec?.items || []).map((ed) => `${ed.title}, ${ed.subtitle} (${ed.date}, ${ed.result})`),
+              ].join('; '),
+            },
+          },
+        ],
+      },
+    ],
+  };
+  return JSON.stringify(graph).replace(/</g, '\\u003c');
+}
+
+function renderLlmsTxt(content, { full = false } = {}) {
+  const domain = content.meta.domain || 'sampurn.tech';
+  const baseUrl = `https://${domain}`;
+  const social = content.meta?.social || {};
+  const lines = [
+    `# ${content.meta.name}`,
+    '',
+    `> ${content.meta.role} (${content.meta.location}). ${content.meta.intro.replace(/\s+/g, ' ').trim()}`,
+    '',
+    `- Portfolio: ${baseUrl}/`,
+    `- Full AI Context: ${baseUrl}/llms-full.txt`,
+    social.github ? `- GitHub: ${social.github}` : '',
+    social.linkedin ? `- LinkedIn: ${social.linkedin}` : '',
+    social.leetcode ? `- LeetCode: ${social.leetcode}` : '',
+    social.codechef ? `- CodeChef: ${social.codechef}` : '',
+    content.resumeUrl && content.resumeUrl !== 'TODO' ? `- Résumé: ${content.resumeUrl}` : '',
+    '',
+  ].filter((l) => l !== null && l !== undefined);
+
+  for (const sec of content.sections || []) {
+    lines.push(`## ${sec.heading}`);
+    lines.push('');
+    for (const item of sec.items || []) {
+      const head = [item.title, item.subtitle].filter(Boolean).join(' — ');
+      const meta = [item.date, item.result].filter(Boolean).join(' · ');
+      const linkStr = (item.links || []).map((l) => `[${l.label}](${l.url})`).join(', ');
+      lines.push(`- **${head}**${meta ? ` (${meta})` : ''}${linkStr ? ` — ${linkStr}` : ''}`);
+      if (full && Array.isArray(item.details) && item.details.length) {
+        for (const d of item.details) lines.push(`  - ${d}`);
+      }
+      if (full && Array.isArray(item.tech) && item.tech.length) {
+        lines.push(`  - Tech: ${item.tech.join(', ')}`);
+      }
+    }
+    lines.push('');
+  }
+
+  lines.push('## Skills');
+  lines.push('');
+  for (const g of content.skills || []) {
+    lines.push(`- **${g.category}:** ${(g.items || []).join(', ')}`);
+  }
+  lines.push('');
+  return lines.join('\n');
+}
+
 function renderFooterLinks(content) {
   const social = content.meta?.social || {};
   const links = [];
@@ -322,7 +470,8 @@ async function build() {
   const html = template
     .replaceAll('{{TITLE}}', escapeHtml(`${content.meta.name} · ${content.meta.role}`))
     .replaceAll('{{DESCRIPTION}}', escapeHtml(content.meta.intro))
-    .replaceAll('{{DOMAIN}}', escapeHtml(content.meta.domain || 'sampurngupta.dev'))
+    .replaceAll('{{DOMAIN}}', escapeHtml(content.meta.domain || 'sampurn.tech'))
+    .replace('{{JSON_LD}}', renderJsonLd(content))
     .replace('{{SEASON_STYLES}}', renderSeasonStyles(content.seasons))
     .replace('{{SEASON_CONFIG}}', seasonConfigJson)
     .replace('{{TERMINAL_LINES}}', JSON.stringify(content.terminal.lines))
@@ -342,6 +491,8 @@ async function build() {
   fs.mkdirSync(DIST_DIR, { recursive: true });
 
   fs.writeFileSync(path.join(DIST_DIR, 'index.html'), html, 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), renderLlmsTxt(content, { full: false }), 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'llms-full.txt'), renderLlmsTxt(content, { full: true }), 'utf8');
 
   // Copy src/ static files (excluding src/photos which are processed to WebP)
   for (const entry of fs.readdirSync(SRC_DIR, { withFileTypes: true })) {
